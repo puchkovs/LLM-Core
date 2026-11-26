@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "model": {
+    "vocab_size": 512,
+    "context_length": 128,
+    "embedding_dim": 128,
+    "num_layers": 4,
+    "num_heads": 4,
+    "mlp_expansion": 4,
+    "batch_size": 8,
+    "dropout": 0.0,
+    "device": "cpu",
+    "precision": "float32"
+  }
+}

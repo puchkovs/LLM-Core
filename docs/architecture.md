@@ -1,0 +1,52 @@
+# Architecture
+
+## Implemented foundation
+
+`config.py` owns immutable dataclass model configurations, strict JSON schema v1,
+validation, serialization, and an analytical parameter count. It does not construct
+a model. `cli.py` owns argument parsing and actionable exit codes. The package
+entry points are `tinygpt` and `python -m tinygpt`.
+
+Python is constrained to 3.12, with Linux x86-64 as the tested installation target.
+`uv.lock` records exact dependencies. torch uses an explicit official CPU index;
+general packages use PyPI. No CUDA runtime is needed. Plain pip does not honor uv's
+index selection; use uv to avoid inadvertently installing a GPU build.
+
+## Tokenizer decisions
+
+- Byte IDs: 0–255. EOD ID: 256. Merge at rank r receives ID 257+r.
+- Vocabulary bound: 257–65,536, compatible with future uint16 storage.
+- Requested vocabulary is a ceiling. Training stops on pair exhaustion; actual
+  vocabulary can be smaller. The future model must use the actual tokenizer size.
+- Each document is UTF-8 encoded separately. Pair counts never cross documents.
+- Highest count wins; ties use the smallest lexicographical pair of token IDs.
+  Merging is left-to-right and non-overlapping, including during encoding.
+- Encoding selects the applicable pair with lowest learned rank, never frequency.
+- The tokenizer API also accepts raw bytes for lossless arbitrary byte round trips.
+  Literal `<|endoftext|>` has no special meaning. Only `add_eod=True` inserts EOD.
+- `decode_bytes` skips EOD by default; `skip_special=False` rejects EOD because it
+  has no byte representation. `decode_text` defaults to strict UTF-8; callers may
+  request `replace` or `ignore` for incomplete generated UTF-8.
+- JSON format v1 stores ordered pairs, actual size, EOD definition and SHA-256 of
+  canonical JSON excluding the checksum field. This detects corruption, not malicious
+  tampering. Load validates schema, integer IDs, references, bounds, duplicate rules,
+  format version, and checksum. Writes use atomic replacement in the same directory.
+- The initial algorithm scans all current tokens for every merge: O(M*N) time,
+  O(N+V) storage for M merges and N initial bytes. It is a correctness baseline,
+  not a claim of efficient large-corpus training.
+
+## Future boundaries (not implemented)
+
+| Module | Responsibility |
+| --- | --- |
+| data.py | checksummed source, splits, train-only fit, token memmaps, windows, batches |
+| model.py | embeddings, causal SDPA, Pre-LN blocks, MLP, tied output head; no filesystem |
+| train.py | optimizer, controlled random state, validation, metrics |
+| checkpoint.py | atomic versioned state, safe restoration and compatibility checks |
+| generate.py | autoregression and sampling with explicit model/config |
+| evaluate.py | token-weighted cross entropy, perplexity and smoothed bigram |
+| benchmark.py | measured CPU throughput, RSS and checkpoint size |
+
+The tokenizer does not import torch or depend on the future model. CLI imports
+implemented features only. Model dimensions, weight tying and bias assumptions use
+P = L(12d²+13d) + (V+T+2)d; actual tensor counts are a Phase 4 acceptance gate.
