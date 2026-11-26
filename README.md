@@ -1,4 +1,4 @@
-# TinyGPT
+# VeyraLM
 
 An independent, CPU-first educational GPT-style language model project using Python
 and PyTorch. Development is in progress; no trained language model is available yet.
@@ -10,8 +10,8 @@ directory. uv installs PyTorch from the official CPU wheel index; CUDA packages
 are not needed. Use uv rather than plain pip to honor this index configuration.
 
 ```bash
-uv run --locked tinygpt --help
-uv run --locked tinygpt model-info --config configs/micro.json
+uv run --locked veyralm --help
+uv run --locked veyralm model-info --config configs/micro.json
 make check
 ```
 
@@ -29,13 +29,13 @@ Model counts are analytical until Phase 4 implements and checks the actual model
 ## Tokenizer quick start
 
 ```bash
-uv run --locked tinygpt tokenizer train \
+uv run --locked veyralm tokenizer train \
   --input tests/fixtures/training.txt --vocab-size 512 \
   --output artifacts/tokenizer.json
-uv run --locked tinygpt tokenizer encode \
+uv run --locked veyralm tokenizer encode \
   --tokenizer artifacts/tokenizer.json --text "The robot reads." \
   --add-eod --output artifacts/ids.json
-uv run --locked tinygpt tokenizer decode \
+uv run --locked veyralm tokenizer decode \
   --tokenizer artifacts/tokenizer.json --input artifacts/ids.json
 uv run --locked python examples/tokenizer_roundtrip.py
 ```

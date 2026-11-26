@@ -1,12 +1,12 @@
-# TinyGPT — Master Engineering Specification v1.0
+# VeyraLM — Master Engineering Specification v1.0
 
 ## 1. ROLE AND MISSION
 
 Act as a senior Machine Learning Engineer, LLM Engineer, and Python Software Engineer.
 
-Build TinyGPT, an independent, lightweight GPT-style language model from scratch using Python and PyTorch.
+Build VeyraLM, an independent, lightweight GPT-style language model from scratch using Python and PyTorch.
 
-TinyGPT is a standalone open-source engineering project demonstrating:
+VeyraLM is a standalone open-source engineering project demonstrating:
 
 - Language model internals.
 - Machine learning.
@@ -25,11 +25,11 @@ The objective is a complete, tested, documented, reproducible v0.1.0 release.
 
 ## 2. PROJECT IDENTITY
 
-Project name: TinyGPT.
+Project name: VeyraLM.
 
 GitHub owner: puchkovs.
 
-Repository: puchkovs/tinygpt.
+Repository: puchkovs/veyralm.
 
 Repository visibility: Public.
 
@@ -39,7 +39,7 @@ License: MIT.
 
 Target version: v0.1.0.
 
-Working directory: ~/Projects/tinygpt.
+Working directory: ~/Projects/veyralm.
 
 Primary platform: Ubuntu Linux.
 
@@ -62,13 +62,13 @@ Repository topics:
 - nlp
 - python
 
-TinyGPT is a compact educational language model. Do not present it as a production-grade general-purpose LLM.
+VeyraLM is a compact educational language model. Do not present it as a production-grade general-purpose LLM.
 
 ## 3. PERMANENT ENGINEERING POLICY
 
-TinyGPT must be independently implemented.
+VeyraLM must be independently implemented.
 
-All project-specific source code, tests, documentation, configuration formats, and software organization must be developed specifically for TinyGPT.
+All project-specific source code, tests, documentation, configuration formats, and software organization must be developed specifically for VeyraLM.
 
 Do not copy external implementations.
 
@@ -78,7 +78,7 @@ Do not use existing complete GPT or Transformer model classes.
 
 Use established mathematical algorithms, standard Python libraries, and PyTorch primitives.
 
-Public project materials must focus on TinyGPT's own implementation, architecture, features, experiments, and limitations.
+Public project materials must focus on VeyraLM's own implementation, architecture, features, experiments, and limitations.
 
 Do not add unnecessary external project comparisons, inspiration sections, or unrelated development history.
 
@@ -199,12 +199,12 @@ Do not use an external tokenizer library for the core BPE implementation.
 Use the following compact architecture:
 
 ```
-tinygpt/
+veyralm/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
 ├── src/
-│   └── tinygpt/
+│   └── veyralm/
 │       ├── __init__.py
 │       ├── __main__.py
 │       ├── config.py
@@ -826,46 +826,46 @@ Never present hypothetical results as measured results.
 
 ## 18. CLI DESIGN
 
-Expose a tinygpt command through Python packaging.
+Expose a veyralm command through Python packaging.
 
 Target commands:
 
 ```
-tinygpt tokenizer train
-tinygpt tokenizer encode
-tinygpt tokenizer decode
-tinygpt prepare-data
-tinygpt model-info
-tinygpt train
-tinygpt generate
-tinygpt evaluate
-tinygpt benchmark
+veyralm tokenizer train
+veyralm tokenizer encode
+veyralm tokenizer decode
+veyralm prepare-data
+veyralm model-info
+veyralm train
+veyralm generate
+veyralm evaluate
+veyralm benchmark
 ```
 
 Target examples:
 
 ```
-tinygpt tokenizer train --input data/train.txt --vocab-size 512
+veyralm tokenizer train --input data/train.txt --vocab-size 512
 ```
 
 ```
-tinygpt prepare-data --input data/corpus.txt --output data/prepared
+veyralm prepare-data --input data/corpus.txt --output data/prepared
 ```
 
 ```
-tinygpt train --config configs/micro.json
+veyralm train --config configs/micro.json
 ```
 
 ```
-tinygpt generate --checkpoint checkpoints/micro.pt --prompt "Once upon a time" --max-tokens 100
+veyralm generate --checkpoint checkpoints/micro.pt --prompt "Once upon a time" --max-tokens 100
 ```
 
 ```
-tinygpt evaluate --checkpoint checkpoints/micro.pt
+veyralm evaluate --checkpoint checkpoints/micro.pt
 ```
 
 ```
-tinygpt benchmark --config configs/micro.json
+veyralm benchmark --config configs/micro.json
 ```
 
 Refine arguments as necessary to maintain consistent and explicit configuration.
@@ -1086,7 +1086,7 @@ Verify GitHub authentication.
 
 Expected account: puchkovs.
 
-Check whether puchkovs/tinygpt already exists.
+Check whether puchkovs/veyralm already exists.
 
 Do not overwrite an existing repository.
 
@@ -1199,7 +1199,7 @@ Keep the project focused.
 
 ## 25. FINAL MVP ACCEPTANCE CRITERIA
 
-TinyGPT v0.1.0 must:
+VeyraLM v0.1.0 must:
 
 - Implement its own byte-level BPE tokenizer.
 - Correctly encode and decode text.
@@ -1224,59 +1224,9 @@ TinyGPT v0.1.0 must:
 
 Do not publish a release if required acceptance criteria remain unverified.
 
-## 26. CURRENT SESSION — AUTHORIZED EXECUTION
+## 26. CURRENT IMPLEMENTATION SCOPE
 
-Start immediately.
-
-Execute:
-
-Phase 0 — Environment and Technical Specification.
-
-Phase 1 — Project Foundation.
-
-Phase 2 — Custom BPE Tokenizer.
-
-Proceed automatically between these phases when their acceptance criteria are satisfied.
-
-Do not stop after presenting a plan.
-
-Create the actual project.
-
-Create the public GitHub repository.
-
-Configure the development environment.
-
-Implement the tokenizer.
-
-Run all applicable tests.
-
-Fix failures.
-
-Commit and push verified work.
-
-Update persistent project state.
-
-Do not start Phase 3 during this session.
-
-At completion, provide a factual report containing:
-
-- Environment audit.
-- Repository URL.
-- Architecture decisions.
-- Completed phases.
-- Implemented features.
-- Files created.
-- Commands executed.
-- Test results.
-- Coverage results if available.
-- Tokenizer performance measurements if available.
-- Commit hashes.
-- Push verification.
-- GitHub Actions status.
-- Remaining tasks.
-- Known blockers.
-- Readiness for Phase 3.
-
-If the session approaches its context or execution limit, prioritize preserving a clean, tested repository state and accurate continuation instructions.
-
-Begin implementation now.
+The current session authorizes restoring existing history, rebranding to VeyraLM,
+Phase 3 dataset preparation/batching, and Phase 4 decoder-only Transformer.
+Do not start Phase 5 or long model training. See roadmap.md for verified progress.
+Operational handoff reports belong outside the public repository.

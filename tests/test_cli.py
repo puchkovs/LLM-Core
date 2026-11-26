@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from tinygpt.cli import main
-from tinygpt.tokenizer import ByteBPETokenizer
+from veyralm.cli import main
+from veyralm.tokenizer import ByteBPETokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,13 +17,13 @@ def test_model_info(capsys):
 
 
 def test_missing_file(capsys):
-    assert main(["model-info", "--config", "/nonexistent-tinygpt-config.json"]) == 2
-    assert "tinygpt:" in capsys.readouterr().err
+    assert main(["model-info", "--config", "/nonexistent-veyralm-config.json"]) == 2
+    assert "veyralm:" in capsys.readouterr().err
 
 
 def test_module_entry_point():
     result = subprocess.run(
-        [sys.executable, "-m", "tinygpt", "--version"], capture_output=True, text=True, check=True
+        [sys.executable, "-m", "veyralm", "--version"], capture_output=True, text=True, check=True
     )
     assert result.stdout.strip() == "0.1.0.dev0"
 
@@ -114,7 +114,7 @@ def test_tokenizer_cli_invalid_ids(tmp_path, capsys, ids):
     path = tmp_path / "tokenizer.json"
     ByteBPETokenizer().save(path)
     assert main(["tokenizer", "decode", "--tokenizer", str(path), "--ids", ids]) == 2
-    assert "tinygpt:" in capsys.readouterr().err
+    assert "veyralm:" in capsys.readouterr().err
 
 
 def test_tokenizer_cli_invalid_utf8_is_actionable(tmp_path, capsys):
@@ -141,7 +141,7 @@ def test_tokenizer_cli_invalid_utf8_is_actionable(tmp_path, capsys):
 
 
 def test_tokenizer_cli_does_not_import_torch():
-    code = "from tinygpt.cli import main; import sys; assert 'torch' not in sys.modules"
+    code = "from veyralm.cli import main; import sys; assert 'torch' not in sys.modules"
     subprocess.run([sys.executable, "-c", code], check=True)
 
 

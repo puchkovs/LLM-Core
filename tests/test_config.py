@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from tinygpt.config import ModelConfig
+from veyralm.config import ModelConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 

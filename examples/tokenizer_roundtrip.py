@@ -1,6 +1,6 @@
 """Run with `uv run --locked python examples/tokenizer_roundtrip.py`."""
 
-from tinygpt.tokenizer import ByteBPETokenizer
+from veyralm.tokenizer import ByteBPETokenizer
 
 tokenizer = ByteBPETokenizer.train(["The robot reads a map. The robot writes a note."], 300)
 text = "The robot читает карту.\x00"

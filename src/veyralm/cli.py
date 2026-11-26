@@ -6,9 +6,9 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from tinygpt import __version__
-from tinygpt.config import ModelConfig
-from tinygpt.tokenizer import ByteBPETokenizer
+from veyralm import __version__
+from veyralm.config import ModelConfig
+from veyralm.tokenizer import ByteBPETokenizer
 
 
 def _write_text(text: str, output: str | None) -> None:
@@ -56,7 +56,7 @@ def _tokenizer_command(args: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="tinygpt", description="CPU-first TinyGPT tools")
+    parser = argparse.ArgumentParser(prog="veyralm", description="CPU-first VeyraLM tools")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     info = commands.add_parser("model-info", help="validate config and show analytical counts")
@@ -108,6 +108,6 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
     except (OSError, ValueError) as exc:
-        print(f"tinygpt: {exc}", file=sys.stderr)
+        print(f"veyralm: {exc}", file=sys.stderr)
         return 2
     return 0
