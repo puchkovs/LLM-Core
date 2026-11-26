@@ -34,7 +34,10 @@ def main():
         "--corpus", type=Path, required=True, help="acquire_alice.py output directory"
     )
     parser.add_argument("--output", type=Path, required=True, help="new experiment directory")
+    parser.add_argument("--steps", type=int, help="replay a fixed horizon: multiple of 64, 64..768")
     args = parser.parse_args()
+    if args.steps is not None and (not 64 <= args.steps <= 768 or args.steps % 64):
+        parser.error("steps must be a multiple of 64 in [64, 768]")
     output = args.output
     output.mkdir(parents=True, exist_ok=False)
     root = Path(__file__).resolve().parents[1]
@@ -66,13 +69,20 @@ def main():
         raise ValueError("CPU pilot too slow for the bounded experiment")
     # Predeclare both horizons from pilot latency, before validation or test inspection.
     steps = min(768, math.floor(45 / worst / 64) * 64)
+    if args.steps is not None:
+        if args.steps * worst > 90:
+            raise ValueError("fixed horizon exceeds 90s pilot-estimated optimization budget")
+        steps = args.steps
     if steps < 64:
         raise ValueError("insufficient budget for a meaningful bounded run")
     plan = {
         "max_steps_each": steps,
         "targets_per_step": 1024,
         "targets_each": steps * 1024,
-        "policy": "same token budget; <=768 steps and <=45s pilot-estimated optimization per model",
+        "policy": (
+            "same token budget; default <=768 steps and <=45s estimated optimization; "
+            "explicit replay <=768 steps and <=90s estimated optimization"
+        ),
         "validation_interval": 128,
         "smoothing": 1.0,
         "seed": 42,

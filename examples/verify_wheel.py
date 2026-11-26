@@ -3,6 +3,9 @@
 import argparse
 import json
 import subprocess
+import tarfile
+import tomllib
+import zipfile
 from pathlib import Path
 
 
@@ -32,6 +35,21 @@ def main():
     environment = output / "installed"
     run("uv", "venv", "--python", "3.12", environment)
     (wheel,) = (output / "dist").glob("*.whl")
+    version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+    with zipfile.ZipFile(wheel) as package:
+        names = package.namelist()
+        metadata = package.read(
+            next(n for n in names if n.endswith(".dist-info/METADATA"))
+        ).decode()
+        assert f"Version: {version}\n" in metadata and "License-Expression: MIT" in metadata
+        assert any(n.endswith("/licenses/LICENSE") for n in names)
+        assert not any(n.endswith((".pt", ".bin")) or "/.git/" in n for n in names)
+    (sdist,) = (output / "dist").glob("*.tar.gz")
+    with tarfile.open(sdist) as package:
+        assert not any(
+            "/.venv/" in n or "/.git/" in n or n.endswith((".pt", ".bin"))
+            for n in package.getnames()
+        )
     python = environment / "bin/python"
     lines = requirements.read_text().splitlines()
     torch_requirement = next(line for line in lines if line.startswith("torch=="))
@@ -54,7 +72,7 @@ def main():
             str(python),
             "-c",
             "import json,llm_core,torch;print(json.dumps({'module':llm_core.__file__,"
-            "'cuda':torch.version.cuda}))",
+            "'cuda':torch.version.cuda,'version':llm_core.__version__}))",
         ],
         cwd=output,
         check=True,
@@ -63,6 +81,8 @@ def main():
     )
     installed = json.loads(check.stdout)
     assert str(environment) in installed["module"] and installed["cuda"] is None
+    assert installed["version"] == version
+    run("uv", "pip", "check", "--python", python)
     run(
         python,
         root / "examples/cli_smoke.py",

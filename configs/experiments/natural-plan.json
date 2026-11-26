@@ -1,0 +1,13 @@
+{
+  "max_steps_each": 448,
+  "targets_per_step": 1024,
+  "targets_each": 458752,
+  "policy": "same token budget; <=768 steps and <=45s pilot-estimated optimization per model",
+  "validation_interval": 128,
+  "smoothing": 1.0,
+  "seed": 42,
+  "cpu_threads": 2,
+  "learning_rate": 0.0003,
+  "schedule": "constant",
+  "test_policy": "score only after both validation-selected checkpoints and budgets frozen"
+}

@@ -61,7 +61,7 @@ int64 tensors of shape `(batch_size, T)`.
 Sampler state includes its format, dataset identity, split, T, batch size and a
 cloned uint8 RNG tensor. Restoration validates compatibility before changing state.
 The state is loadable using `torch.load(weights_only=True)`; full training checkpoints
-and optimizer restoration remain Phase 5 work.
+and optimizer restoration are implemented in checkpoint.py/train.py.
 
 `evaluation_windows()` walks each document at stride T and includes a shorter final
 window. Target positions 1 through document_length−1 (including EOD) appear exactly

@@ -1,0 +1,21 @@
+{
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll (1832–1898)",
+  "original_publication_year": 1865,
+  "edition": "Millennium Fulcrum Edition 3.0; PG file updated 2016-10-06",
+  "catalog_url": "https://www.gutenberg.org/ebooks/11",
+  "acquisition_url": "https://api.github.com/repos/GITenberg/Alice-s-Adventures-in-Wonderland_11/git/blobs/0f25e9af379233267a09623e0c650472f9e463ea",
+  "mirror": "GITenberg; original file retains full Project Gutenberg license",
+  "git_blob_sha": "0f25e9af379233267a09623e0c650472f9e463ea",
+  "acquired_at_utc": "2026-11-26T12:08:07.097873+00:00",
+  "copyright_status": "Public domain in the USA per Project Gutenberg eBook 11",
+  "usage_conditions_url": "https://www.gutenberg.org/policy/permission.html",
+  "redistribution": "Free noncommercial source delivery retains unmodified original and full PG license; no PG endorsement. Underlying old literary text is not MIT software. ",
+  "jurisdiction_note": "PG determination is US-specific; this is the original English work by an author who died in 1898, not a modern translation. No worldwide legal guarantee is claimed. ",
+  "raw_sha256": "49a0b2726606e1290ac03a63978fa1dd1bd38a8d805704d98265f393533ea094",
+  "raw_bytes": 173595,
+  "normalized_sha256": "8848bba43e5c75c5a2b1e248b51edab248878cca60d916b6685a57f491ac86d3",
+  "normalized_bytes": 150404,
+  "documents": 1,
+  "normalization": "UTF-8; PG wrapper removed; CRLF/CR to LF; outer whitespace stripped; one final LF; internal wording/case/Unicode unchanged; closing PG attribution removed from training body "
+}

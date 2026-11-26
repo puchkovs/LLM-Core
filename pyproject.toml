@@ -9,7 +9,12 @@ description = "An independent, CPU-friendly language model built from scratch wi
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["torch>=2.5,<3", "numpy>=2,<3"]
+
+[project.urls]
+Repository = "https://github.com/puchkovs/LLM-Core"
+Issues = "https://github.com/puchkovs/LLM-Core/issues"
 
 [project.scripts]
 llm-core = "llm_core.cli:main"

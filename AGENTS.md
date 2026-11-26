@@ -38,9 +38,8 @@
 - Record measured smoke results with configs, source identities and actual revision.
   Synthetic output is a functionality demonstration, not general language quality.
 
-- Phase 7 evaluation/bigram/benchmark infrastructure and synthetic EXP-001..005 are
-  implemented; natural-corpus EXP-003/004 remain incomplete pending source/edition
-  rights verification. Read docs/evaluation.md and docs/experiments.md before work.
+- Phase 7 infrastructure, synthetic EXP-001..005 and bounded hash-pinned literary
+  bigram/Micro/Tiny experiments are complete. Read docs/evaluation.md and docs/experiments.md before work.
 - Count each fixed-window target once, include short tails and EOD, exclude each
   document's first token; fit bigram counts only on training spans. Never select
   parameters/checkpoints on test metrics. Preserve old validate() output keys.
@@ -49,3 +48,14 @@
   measured memory. Record unmeasured experiment fields as null.
 - Phase 8 includes public CLI and separately installed-wheel pipelines. Hosted CI
   remains unverified; Phase 9 preparation is authorized, publication is not.
+
+- Current candidate version is 0.1.0, not a public release. Phase 9 documentation
+  preparation is complete locally; remote CI/publication/final-tag gates remain.
+- Natural experiments use the exact Alice corpus in docs/dataset.md. Preserve both
+  raw/normalized hashes, author/source credit and the original attached PG license.
+  Do not infer text permissions from the mirror's software license.
+- All 18 input commits remain immutable. A historical operational session report
+  is a publication-audit finding, retained rather than silently rewriting history.
+  Keep the detailed audit/Ubuntu delivery instructions outside public source Git.
+- Record every generation, including incoherent output/UTF-8 replacements. Equal
+  processed-token budgets do not imply equal context, batch, capacity or wall time.

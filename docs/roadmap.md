@@ -1,79 +1,83 @@
-# LLM Core roadmap
+# Roadmap and release gates
 
-Current scope: phases 7–8. Phase 7 is partial because natural-corpus experiments
-remain unverified; Phase 8 software quality assurance is complete locally.
-Publication, Phase 9 and release were not attempted in this session.
+Current status: **v0.1.0 release candidate**. Implementation, bounded experiments
+and local verification are complete. Remote CI, publication and public release are
+pending. No final release tag exists; no authentication or publication was attempted
+in this session.
 
-| Phase | Scope | Status |
+| Phase | Scope | Actual status |
 | --- | --- | --- |
-| 0 | specification and environment constraints | verified for remote development environment |
-| 1 | CPU packaging, configuration, CLI and CI workflow | complete locally; hosted CI unverified |
-| 2 | independent byte BPE | complete |
-| 3 | source identities, train-only BPE, memmaps, windows and batches | complete |
-| 4 | decoder-only Transformer and mathematical checks | complete |
-| 5 | CPU training, scheduling, validation, checkpoints and resume | complete |
-| 6 | autoregression and greedy/temperature/top-k/top-p | complete |
-| 7 | held-out evaluation, bigram, experiments and CPU benchmarks | infrastructure and synthetic EXP-001..005 complete; natural-corpus EXP-003/004 pending |
-| 8 | regression, critical invariants, public CLI and installed-wheel pipeline | complete locally |
-| 9 | final documentation and v0.1.0 release | not started; outside current scope |
+| 0 | specification and CPU environment constraints | complete for remote development environment |
+| 1 | package/configuration/CLI and CI workflow | implemented; hosted CI pending |
+| 2 | independent byte BPE | complete and tested |
+| 3 | reproducible data, train-only fitting, memmaps and batching | complete and tested |
+| 4 | decoder-only Transformer | complete; all three parameter counts verified |
+| 5 | CPU training, schedules, checkpoints and exact resume | complete and tested |
+| 6 | autoregressive inference and sampling | complete and tested |
+| 7 | evaluation, baseline, synthetic and natural experiments, CPU benchmarks | complete for the documented bounded protocol |
+| 8 | regression, coverage, package/install and full CLI verification | complete locally |
+| 9 | professional documentation and release engineering | candidate preparation complete locally; final release pending remote gates |
 
-## Verified state — 2026-11-26
+## Preserved baseline
 
-Restored the original bundle from LLM-Core-ready-to-push.zip. All 15 prior commits,
-including HEAD 8320768245143d21c790fa9fec312d6aaa6e867a, remain preserved.
-Baseline: 281 passing tests and Ruff. New logical commits extend, never rewrite,
-that history. `git log` is authoritative for current HEAD.
+Restored LLM-Core-phases-0-8.zip including its original .git and eligible runtime
+artifacts. All 18 existing commits, including initial main HEAD
+`d44b79a4f23f652e510f7e729644d9408afa411a`, are retained unchanged. Baseline 319 tests
+passed. Stored synthetic logs/checkpoint steps and actual loaded-model test metrics
+were checked against the prior report. New work adds logical commits only.
+`git log` is authoritative for the final HEAD; no self-referential revision is stored.
 
-Final regression: **319 tests pass; 95.21% overall branch-aware coverage**.
-Model and configuration modules: 100%. Ruff check/format pass. Wheel and sdist
-build; the wheel installs into an independent environment with locked CPU torch,
-and its console script passes the complete synthetic workflow. Module-entrypoint
-subprocess execution is functional but not included in in-process coverage.
+## Completed natural-language work
 
-Micro/Tiny/Small retain 136,960 / 875,264 / 5,066,752 unique parameters. Existing
-causal invariance, reference attention outputs/gradients, tied weights, CPU
-forward/backward, malformed tokenizer/data and checksum checks all pass. Exact
-same-environment interrupted resume remains verified with dropout and cosine
-warmup, subsequent batches/losses/gradients/learning rates and final tensor equality.
-Atomic failure retains the previous checkpoint, and safe CPU loading is retained.
+PG eBook 11, Lewis Carroll's original English literary work, hash-pinned mirror
+edition, documented source conditions and retained full license. Literary input
+150,404 bytes; training-only BPE 512; deterministic 90/5/5 character spans. Bigram,
+Micro and Tiny share the same tokenizer/splits. Repeated preparation identity was
+verified. Both Transformers trained 448 updates / 458,752 target tokens after fresh
+CPU pilots selected the bounded equal-token budget. Small was not trained.
+Validation selected checkpoints; final test 3,495 targets was scored after protocol
+freeze. All 24 unedited greedy/temperature/top-k/top-p outputs are recorded. See
+experiments.md, natural-results.json, corpus-provenance.json and figure artifacts.
+The models remain incoherent educational models; no general capability is claimed.
 
-The public CLI integration test performs raw text -> train-only BPE/prepared data ->
-Transformer training -> checkpoint -> resumed training -> generation -> held-out
-evaluation -> benchmark, including Unicode tokenizer byte round trip. All test
-fixtures are original synthetic text, with no external downloads or paid APIs.
-CI uses the correct llm_core coverage import target, CPU-only dependencies, Ruff,
-regression coverage and a separate installed-wheel pipeline. Hosted execution
-cannot be marked successful because no publication or GitHub Actions run occurred.
+## Quality and packaging
 
-## Experiment state
+325 tests pass; branch-aware coverage 95.21%, model/config 100%. Existing tokenizer,
+data, causal attention/reference gradients, weight tying, CPU optimization, safe
+atomic checkpoints, exact dropout/cosine resume and sampling invariants remain
+covered. Public CLI workflows and an isolated installed-wheel pipeline are checked.
+CPU dependencies are locked; CI includes Ruff, format, coverage, CPU build assertion,
+model-info and fresh wheel installation with bounded synthetic workflow. No external
+corpus/network training is required by tests/CI. Local success is not hosted success.
 
-See [experiments.md](experiments.md) and [phase7-results.json](phase7-results.json)
-for exact source revisions, data/tokenizer identities, configurations, raw timing
-samples, actual generations and limitations. Five bounded synthetic experiments
-completed: train-only add-alpha bigram; exact Micro single-batch overfit; Micro
-120-step run; Tiny 60-step run; CPU training/inference benchmarks. Small was not
-trained. Test data was scored after budgets and validation-selected checkpoints
-were frozen. Both Transformers beat the fixed bigram only on this synthetic split.
+Package version 0.1.0 is aligned across pyproject, lock and import metadata; this is
+candidate preparation, not a release claim. README, architecture, technical spec,
+model card, experiment/provenance docs, contribution/security guidance, changelog
+and release notes describe actual behavior. Runtime text/logs/weights remain out of
+source Git. No unnecessary core dependency was introduced; matplotlib is optional
+for regenerating figures only.
 
-Natural-corpus source/edition licensing remains unresolved, so natural-corpus
-EXP-003/004 are incomplete and Phase 7 cannot be claimed complete. No external
-corpus was downloaded. Measurements describe the remote Debian CPU environment,
-not the user's local Ubuntu. No general-language competence is claimed.
+## Remaining release gates
 
-## Continuation contracts
+1. Review the separate full-history publication audit. A historical operational
+   session report remains in earlier commits; original history is not rewritten.
+   No secret-pattern match was found, but this is not an exhaustive security proof.
+2. In a separately authorized publication session, inspect the existing remote,
+   preserve its history, push normally and verify exact local/remote commit sets.
+3. Observe successful actual GitHub Actions execution for the candidate commit.
+4. Review final candidate artifacts/provenance, then authorize final tag/release.
 
-Read AGENTS.md, architecture.md, technical-spec.md, evaluation.md, training.md and
-inference.md. Evaluation counts actual targets once and preserves document/split
-isolation. Bigram fits training transitions only. Never select hyperparameters or
-checkpoints using test metrics. Model-only timing excludes setup/tokenization;
-whole-process RSS is not theoretical weight storage and can retain a parent floor.
+No final tag before all mandatory gates. Do not publish to PyPI or create a hosted
+release implicitly. Ubuntu restoration and future push commands accompany the
+candidate delivery outside public project documentation; they were not executed.
 
-Resume requires fixed total LR horizon and matching algorithm/config/environment;
-paths may move only with matching data identities. Retain historical best.pt with
-the full run. Use --stop-after to bound continuation. Runtime datasets/logs/weights
-remain ignored by Git. Public source contains no new private operational reports.
+## Continuation rules
 
-Before completing Phase 7, verify a licensed natural corpus, record its exact hash,
-predeclare CPU-friendly budgets and conduct the remaining held-out experiments.
-Phase 9/release requires separate authorization and all remaining acceptance gates;
-there is no v0.1.0 release or remotely verified CI claim.
+Preserve every existing SHA/author/date/message and branch/tag. Never use pretrained
+weights, copied external implementations, force push or rewritten history. Read
+AGENTS.md, technical-spec.md and experiments.md first. Keep total schedule horizon
+fixed on resume; move paths only with matching data identities. Use trusted checkpoint
+sources, bounded CPU budgets, train-only fits and validation-only model selection.
+Never tune using final test scores or confuse remote Debian measurements with local
+Ubuntu performance. Larger corpora, more seeds, longer training or GPU support are
+future independently scoped work, not promised release capabilities.

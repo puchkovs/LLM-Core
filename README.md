@@ -1,41 +1,86 @@
 # LLM Core
 
-A CPU-friendly language model built from scratch with Python and PyTorch. It includes
-an independent byte-level BPE tokenizer, a decoder-only Transformer, reproducible
-CPU training, validated checkpoints and autoregressive inference. Development version:
-0.1.0.dev0; target release: v0.1.0. This is an educational language model.
+A compact, independently implemented language model for studying tokenization,
+causal Transformers, reproducible CPU training and evaluation. Built with Python,
+PyTorch primitives and NumPy; no pretrained weights or complete GPT classes.
+
+## Status
+
+**v0.1.0 release candidate; not publicly released.** Phases 0–8 are implemented and
+verified locally, including bounded natural-language experiments. Phase 9 release
+preparation is complete locally; actual remote CI, publication and final release
+approval remain pending. There is no passing hosted-CI badge or final release tag.
+This is an experimental educational model, not a general-purpose assistant.
+
+## Features
+
+- Custom deterministic byte-level BPE, exact byte round trips, EOD and checked JSON.
+- UTF-8 preparation, train-only tokenizer fitting, deterministic splits, uint16
+  memory maps, source hashes and document-safe next-token windows.
+- Decoder-only Pre-LayerNorm Transformer, causal multi-head SDPA, 4x GELU MLP,
+  learned positions and tied output embeddings.
+- CPU FP32 AdamW, clipping, constant/warmup/cosine schedules, structured metrics,
+  atomic best/latest checkpoints and exact same-environment resume.
+- Greedy, temperature, top-k and top-p generation with local seeded sampling.
+- Target-weighted validation/test evaluation, sparse smoothed bigram baseline,
+  local experiment records and bounded CPU benchmarks.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    A[UTF-8 documents] --> B[Deterministic splits]
+    B --> C[Train-only byte BPE]
+    C --> D[Checked token memmaps]
+    D --> E[Document-safe batches]
+    E --> F[Decoder-only Transformer]
+    F --> G[Training and checkpoints]
+    G --> H[Autoregressive generation]
+    G --> I[Fixed-window evaluation]
+    D --> J[Train-only bigram baseline]
+    J --> I
+```
+
+See [architecture](docs/architecture.md) and [technical contracts](docs/technical-spec.md).
+
+## Configurations
+
+| Model | Vocabulary | Context | Width | Layers | Heads | Batch | Unique parameters |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Micro | 512 | 64 | 64 | 2 | 4 | 16 | 136,960 |
+| Tiny | 512 | 128 | 128 | 4 | 4 | 8 | 875,264 |
+| Small | 1024 | 256 | 256 | 6 | 8 | 2 | 5,066,752 |
+
+Counts are verified against actual tensors. Small has architecture tests but was
+not trained. The model vocabulary must match the prepared tokenizer's actual size.
 
 ## Installation
 
-Target: Ubuntu/Linux x86-64, Python 3.12 and uv.
+Supported target: Linux x86-64, Python 3.12, CPU FP32. Install uv separately, then
+from this repository:
 
 ```bash
-uv sync --locked
+uv sync --locked --python 3.12
+uv run --locked llm-core --version
 uv run --locked llm-core --help
-make check
 ```
 
-The Python distribution/CLI is `llm-core`; import package is `llm_core`. PyPI
-publication is outside this MVP. Use the isolated environment and uv's explicit
-PyTorch CPU index; plain pip does not honor this uv index configuration.
+Distribution/CLI: `llm-core`; Python import: `llm_core`. uv.lock uses an explicit
+PyTorch CPU index. Plain pip does not honor uv's index settings. A verified wheel
+installation procedure is implemented in examples/verify_wheel.py. No PyPI release
+or GitHub publication is implied by the repository URL in package metadata.
 
-## Implemented features
+## Quick start
 
-- Deterministic custom byte BPE, exact byte round trips, explicit EOD, versioned
-  checksummed JSON and atomic tokenizer persistence.
-- Strict UTF-8 sources, source hashes, deterministic train/validation/test splitting,
-  train-only BPE, checked uint16 memmaps and document-safe shifted windows.
-- Restorable random CPU batches and fixed, token-weighted validation windows.
-- Learned token/position embeddings, causal multi-head SDPA, Pre-LN residual blocks,
-  GELU MLP, tied bias-free output head and verified parameter counts.
-- FP32 AdamW with correct tied-weight grouping, clipping, warmup/constant/cosine LR,
-  structured metrics, best/latest atomic checkpoints and same-environment exact resume.
-- Seeded generation, greedy/temperature/top-k/top-p, sliding context, EOD stopping
-  and explicit partial-UTF-8 handling.
-- Exact target-weighted held-out evaluation, independent smoothed bigram baseline,
-  local experiment records and bounded CPU initialization/training/inference benchmarks.
+Run the complete synthetic CLI pipeline without external downloads:
 
-## Bounded end-to-end demonstration
+```bash
+uv run --locked python examples/cli_smoke.py --output runs/quickstart
+```
+
+This prepares original text, trains a tiny test configuration for four steps with
+an intervening checkpoint resume, generates text, evaluates and benchmarks. For
+an actual Micro smoke model:
 
 ```bash
 uv run --locked python examples/smoke_train.py --output runs/demo
@@ -43,83 +88,160 @@ uv run --locked llm-core generate --checkpoint runs/demo/train/best.pt \
   --prompt "The quiet robot " --greedy --max-tokens 12
 ```
 
-Use a new output directory. The script generates original synthetic text locally,
-checks a small single-batch overfit and trains Micro for 120 updates on CPU. It
-makes no downloads and trains no Small model. The resulting text is a functional
-smoke demonstration, not evidence of general language competence.
+Use new output directories. Synthetic output demonstrates functionality only.
 
-## Preparation and training
+## Dataset preparation
 
 ```bash
-uv run --locked llm-core prepare-data --input data/corpus.txt \
-  --output data/prepared --vocab-size 512 --context-length 64
-uv run --locked llm-core train --config configs/micro.json \
-  --training-config configs/train-micro.json
+uv run --locked python examples/acquire_alice.py --output data/alice
+uv run --locked llm-core prepare-data --input data/alice/alice.txt \
+  --output data/prepared --vocab-size 512 --context-length 128
 ```
 
-Acquire the corpus separately and inspect [provenance](docs/dataset.md). BPE may
-exhaust pairs before the requested size; use the actual tokenizer vocabulary in
-model configuration. Repeat --input for separate source documents. Sources remain
-in order; default targets are 90/5/5 by documents (when possible), otherwise Unicode
-characters. Duplicate diagnostics report probes, not exhaustive deduplication.
+The acquisition script verifies a pinned file hash, retains the original/full
+license and extracts the literary text. See [provenance and conditions](docs/dataset.md).
+The pipeline does no additional normalization; default splits target 90/5/5 using
+whole documents where possible, otherwise Unicode character boundaries. Repeat
+`--input` for separate documents. No tokenizer fitting uses held-out text.
 
-See [data contracts](docs/data-pipeline.md), [training/resume](docs/training.md),
-[inference](docs/inference.md), [model API](docs/model.md) and [architecture](docs/architecture.md).
-`--stop-after` bounds a run without changing its schedule horizon; `--resume` restores
-latest.pt. No test data is used to select checkpoints.
-
-## Configurations
-
-| Preset | Vocabulary | Context | Width | Layers | Heads | Batch | Verified parameters |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LLM Core Micro | 512 | 64 | 64 | 2 | 4 | 16 | 136,960 |
-| LLM Core Tiny | 512 | 128 | 128 | 4 | 4 | 8 | 875,264 |
-| LLM Core Small | 1024 | 256 | 256 | 6 | 8 | 2 | 5,066,752 |
-
-`llm-core model-info --config configs/micro.json` reports actual unique parameters
-and theoretical FP32 weight bytes. Those bytes are not measured peak memory.
-
-## Measured synthetic smoke run
-
-Micro, 120 updates, 122,880 training target tokens, two CPU threads:
-
-| Measurement | Initial | Final |
-| --- | ---: | ---: |
-| Fixed training-batch cross-entropy | 6.257885 | 4.217948 |
-| Validation cross-entropy (290 targets) | 6.261737 | 4.182620 |
-| Validation perplexity | 524.128507 | 65.537358 |
-
-Run wall time: 2.572 s; end-to-end training throughput: 47,773 tokens/s including
-validation/I/O; peak whole-process RSS: 342,284 KiB. These are measurements from a
-remote Linux container, not a typical laptop measurement.
-The separate 80-update debug single-batch test reduced loss 6.257220 -> 0.000857.
-Actual trained-checkpoint output and seeded CLI/API agreement are in
-[generation-examples.json](docs/generation-examples.json). Full configurations,
-identities and the measured training implementation commit are in
-[smoke-results.json](docs/smoke-results.json). Old tokenizer-only measurements remain
-in benchmarks/tokenizer-results.json with their original revision/hashes.
-
-## Limits and license
-
-Bounded synthetic Micro and Tiny training, held-out metrics and bigram comparison
-are verified; [experiments](docs/experiments.md) contain measured results and limits.
-Natural-corpus EXP-003/004 remain incomplete pending source/edition rights review.
-No v0.1.0 release is published; see [roadmap](docs/roadmap.md) and
-[model card](MODEL_CARD.md). Small has only architecture/CPU forward-backward checks.
-
-MIT software license. External corpus editions require separate licensing review.
-No external text corpus or pretrained weights are bundled in the source repository.
-
-## Evaluation and quality checks
+## Tokenizer
 
 ```bash
-uv run llm-core evaluate --checkpoint runs/demo/train/best.pt \
-  --dataset runs/demo/prepared --split test --json
-uv run llm-core benchmark --config configs/micro.json --threads 2 --json
-uv run python examples/cli_smoke.py --output runs/cli-check
-uv run python examples/verify_wheel.py
+uv run llm-core tokenizer train --input tests/fixtures/training.txt \
+  --vocab-size 280 --output artifacts/tokenizer.json
+uv run llm-core tokenizer encode --tokenizer artifacts/tokenizer.json \
+  --text "Hello, café!" --output artifacts/ids.json
+uv run llm-core tokenizer decode --tokenizer artifacts/tokenizer.json \
+  --input artifacts/ids.json --output artifacts/decoded.txt
 ```
 
-Use the actual prepared dataset directory from your run. See [evaluation contracts](docs/evaluation.md).
-The wheel check builds and installs into a separate environment before running the
-complete CLI workflow; no GPU, paid service or external dataset is required.
+Requested vocabulary is a ceiling. Bytes 0–255 and explicit EOD 256 are reserved;
+literal special-token-looking text is ordinary text. Decoding can preserve arbitrary
+bytes; generated incomplete UTF-8 uses the configured error policy.
+
+## Training
+
+```bash
+uv run llm-core train --config configs/micro.json --dataset data/prepared \
+  --output runs/micro --steps 448 --stop-after 128
+```
+
+This starts a fixed 448-step horizon and stops after step 128. Defaults include
+AdamW LR .0003, weight decay .01 and gradient clipping 1. CPU threads, validation
+and checkpoint intervals are configurable through `--training-config`.
+
+## Resume
+
+```bash
+uv run llm-core train --config configs/micro.json --dataset data/prepared \
+  --output runs/micro --steps 448 --resume runs/micro/latest.pt
+```
+
+Keep the total horizon and algorithmic settings unchanged. Restore the entire run
+including best.pt. Exact continuation requires the same supported Python/PyTorch/
+NumPy/thread deterministic environment and matching data identities. See [training](docs/training.md).
+
+## Generation
+
+```bash
+uv run llm-core generate --checkpoint runs/micro/best.pt --prompt "Alice was " \
+  --max-tokens 32 --temperature 0.8 --top-k 20 --top-p 0.9 --seed 123 --json
+```
+
+Use `--greedy` separately for argmax decoding. Model mode and global sampling RNG
+are preserved. Context slides within the learned maximum; no KV cache is used.
+Empty prompts start with EOD as context; generated EOD stops decoding. See [inference](docs/inference.md).
+
+## Evaluation
+
+```bash
+uv run llm-core evaluate --checkpoint runs/micro/best.pt --dataset data/prepared \
+  --split validation --json
+uv run llm-core evaluate --baseline-only --dataset data/prepared --split test \
+  --context-length 64 --smoothing 1 --json
+```
+
+Freeze settings/checkpoint choices on validation before final test scoring. Metrics
+weight actual target counts, including short tails and EOD. Fixed windows reset
+context at each window; this is not full sliding-context scoring. See [evaluation](docs/evaluation.md).
+
+## Benchmarks
+
+```bash
+uv run llm-core benchmark --config configs/micro.json --threads 2 \
+  --warmup 2 --iterations 5 --generation-tokens 32 --json
+uv run llm-core model-info --config configs/tiny.json
+```
+
+Timings exclude setup/tokenization except the explicit initialization measurement.
+Checkpoint sizes and process RSS are measured; FP32 weight bytes are theoretical.
+RSS includes Python/torch/setup and may retain an inherited process floor.
+
+## Actual experiments
+
+Natural-language corpus: Lewis Carroll's *Alice's Adventures in Wonderland*,
+150,404 prepared bytes, one document, train-only 512-token BPE. Both models trained
+448 steps / 458,752 target tokens, seed 42, two CPU threads. Validation selected
+checkpoints; final test scored 3,495 target tokens for every model.
+
+| Model | Validation loss | Test loss | Test perplexity |
+| --- | ---: | ---: | ---: |
+| Bigram, alpha=1 | 4.4181 | 4.4725 | 87.57 |
+| Micro | 4.4265 | 4.4260 | 83.59 |
+| Tiny | 4.0157 | 4.0234 | 55.89 |
+
+Micro slightly loses to bigram on validation and slightly improves on test. Tiny has
+lower measured losses but still generates incoherent, repetitive text. Different
+contexts/capacities remain confounders; one short book and one seed do not establish
+general language ability. Remote Debian/EPYC measurements are not laptop estimates.
+
+![Measured natural-language learning curves](docs/figures/natural-learning-curves.png)
+
+See [experiments](docs/experiments.md) for synthetic versus natural results,
+throughput/RSS, all 24 unedited generation examples, raw data and reproduction.
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| src/llm_core | tokenizer, data, model, training, checkpoints, inference, evaluation, benchmarks |
+| configs | strict model/training JSON and recorded experiment budgets |
+| tests | original synthetic algorithm, regression and CLI integration tests |
+| examples | reproducible bounded workflows, acquisition and plotting scripts |
+| docs | architecture/contracts, provenance, actual experiment results and curves |
+| .github/workflows | CPU-only local-equivalent CI configuration |
+| runs, artifacts | ignored runtime data/checkpoints/build output; outside source Git |
+
+## Testing and development
+
+```bash
+make check
+uv run --locked pytest --cov=llm_core --cov-report=term-missing
+uv run --locked python examples/verify_wheel.py
+```
+
+The last command builds wheel/sdist, installs the wheel into a fresh CPU environment
+and executes the full public CLI workflow. Tests/CI require no external corpus,
+GPU or paid API. See [contributing](CONTRIBUTING.md) and [security boundaries](SECURITY.md).
+
+## Limitations
+
+Small models, learned context limits, byte-BPE inefficiency, no KV cache, CPU FP32
+only, single-process training and simple O(merges*tokens) tokenizer algorithms.
+Current generations include malformed words, repeated fragments and replacement
+characters for incomplete UTF-8. No instruction tuning, safety evaluation, broad
+benchmark or production-service readiness is claimed. Only load trusted checkpoints;
+weights-only loading is not a complete security sandbox.
+
+## Roadmap and release
+
+[Roadmap](docs/roadmap.md) distinguishes implemented work, completed experiments,
+local verification and pending remote gates. Review [release notes](docs/release-notes-0.1.0.md)
+and [model card](MODEL_CARD.md). No final tag or hosted release exists.
+
+## License
+
+MIT for LLM Core software; see [LICENSE](LICENSE). Literary source rights and
+Project Gutenberg distribution/trademark terms are separate and retained with
+source artifacts. Required corpus provenance is in docs/dataset.md. No endorsement
+by corpus providers or dependency authors is implied.
