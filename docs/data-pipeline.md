@@ -82,7 +82,7 @@ batching are memory mapped; preprocessing is not an unbounded streaming pipeline
 ## Reproduction
 
 ```bash
-uv run --locked veyralm prepare-data \
+uv run --locked llm-core prepare-data \
   --input tests/fixtures/training.txt --output data/example \
   --vocab-size 257 --context-length 4 --seed 42
 ```

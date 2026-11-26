@@ -1,12 +1,12 @@
-# VeyraLM — Master Engineering Specification v1.0
+# LLM Core — Master Engineering Specification v1.0
 
 ## 1. ROLE AND MISSION
 
 Act as a senior Machine Learning Engineer, LLM Engineer, and Python Software Engineer.
 
-Build VeyraLM, an independent, lightweight GPT-style language model from scratch using Python and PyTorch.
+Build LLM Core, an independent, lightweight GPT-style language model from scratch using Python and PyTorch.
 
-VeyraLM is a standalone open-source engineering project demonstrating:
+LLM Core is a standalone open-source engineering project demonstrating:
 
 - Language model internals.
 - Machine learning.
@@ -25,11 +25,11 @@ The objective is a complete, tested, documented, reproducible v0.1.0 release.
 
 ## 2. PROJECT IDENTITY
 
-Project name: VeyraLM.
+Project name: LLM Core.
 
 GitHub owner: puchkovs.
 
-Repository: puchkovs/veyralm.
+Repository: puchkovs/llm-core.
 
 Repository visibility: Public.
 
@@ -39,7 +39,7 @@ License: MIT.
 
 Target version: v0.1.0.
 
-Working directory: ~/Projects/veyralm.
+Working directory: ~/Projects/llm-core.
 
 Primary platform: Ubuntu Linux.
 
@@ -62,13 +62,13 @@ Repository topics:
 - nlp
 - python
 
-VeyraLM is a compact educational language model. Do not present it as a production-grade general-purpose LLM.
+LLM Core is a compact educational language model. Do not present it as a production-grade general-purpose LLM.
 
 ## 3. PERMANENT ENGINEERING POLICY
 
-VeyraLM must be independently implemented.
+LLM Core must be independently implemented.
 
-All project-specific source code, tests, documentation, configuration formats, and software organization must be developed specifically for VeyraLM.
+All project-specific source code, tests, documentation, configuration formats, and software organization must be developed specifically for LLM Core.
 
 Do not copy external implementations.
 
@@ -78,7 +78,7 @@ Do not use existing complete GPT or Transformer model classes.
 
 Use established mathematical algorithms, standard Python libraries, and PyTorch primitives.
 
-Public project materials must focus on VeyraLM's own implementation, architecture, features, experiments, and limitations.
+Public project materials must focus on LLM Core's own implementation, architecture, features, experiments, and limitations.
 
 Do not add unnecessary external project comparisons, inspiration sections, or unrelated development history.
 
@@ -199,12 +199,12 @@ Do not use an external tokenizer library for the core BPE implementation.
 Use the following compact architecture:
 
 ```
-veyralm/
+llm-core/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
 ├── src/
-│   └── veyralm/
+│   └── llm-core/
 │       ├── __init__.py
 │       ├── __main__.py
 │       ├── config.py
@@ -826,46 +826,46 @@ Never present hypothetical results as measured results.
 
 ## 18. CLI DESIGN
 
-Expose a veyralm command through Python packaging.
+Expose a llm-core command through Python packaging.
 
 Target commands:
 
 ```
-veyralm tokenizer train
-veyralm tokenizer encode
-veyralm tokenizer decode
-veyralm prepare-data
-veyralm model-info
-veyralm train
-veyralm generate
-veyralm evaluate
-veyralm benchmark
+llm-core tokenizer train
+llm-core tokenizer encode
+llm-core tokenizer decode
+llm-core prepare-data
+llm-core model-info
+llm-core train
+llm-core generate
+llm-core evaluate
+llm-core benchmark
 ```
 
 Target examples:
 
 ```
-veyralm tokenizer train --input data/train.txt --vocab-size 512
+llm-core tokenizer train --input data/train.txt --vocab-size 512
 ```
 
 ```
-veyralm prepare-data --input data/corpus.txt --output data/prepared
+llm-core prepare-data --input data/corpus.txt --output data/prepared
 ```
 
 ```
-veyralm train --config configs/micro.json
+llm-core train --config configs/micro.json
 ```
 
 ```
-veyralm generate --checkpoint checkpoints/micro.pt --prompt "Once upon a time" --max-tokens 100
+llm-core generate --checkpoint checkpoints/micro.pt --prompt "Once upon a time" --max-tokens 100
 ```
 
 ```
-veyralm evaluate --checkpoint checkpoints/micro.pt
+llm-core evaluate --checkpoint checkpoints/micro.pt
 ```
 
 ```
-veyralm benchmark --config configs/micro.json
+llm-core benchmark --config configs/micro.json
 ```
 
 Refine arguments as necessary to maintain consistent and explicit configuration.
@@ -1086,7 +1086,7 @@ Verify GitHub authentication.
 
 Expected account: puchkovs.
 
-Check whether puchkovs/veyralm already exists.
+Check whether puchkovs/llm-core already exists.
 
 Do not overwrite an existing repository.
 
@@ -1199,7 +1199,7 @@ Keep the project focused.
 
 ## 25. FINAL MVP ACCEPTANCE CRITERIA
 
-VeyraLM v0.1.0 must:
+LLM Core v0.1.0 must:
 
 - Implement its own byte-level BPE tokenizer.
 - Correctly encode and decode text.
@@ -1226,7 +1226,7 @@ Do not publish a release if required acceptance criteria remain unverified.
 
 ## 26. CURRENT IMPLEMENTATION SCOPE
 
-The current session authorizes restoring existing history, rebranding to VeyraLM,
-Phase 3 dataset preparation/batching, and Phase 4 decoder-only Transformer.
-Do not start Phase 5 or long model training. See roadmap.md for verified progress.
-Operational handoff reports belong outside the public repository.
+Restore existing history, adopt LLM Core identity, implement Phase 5 CPU training,
+validated checkpoints and exact resume, and Phase 6 autoregressive generation.
+Only bounded synthetic smoke training is authorized. Do not train Small or begin
+Phase 7. Operational delivery reports stay outside the public repository.

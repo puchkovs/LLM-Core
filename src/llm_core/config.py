@@ -79,3 +79,4 @@ class ModelConfig:
         if not isinstance(model, dict) or set(model) != required:
             raise ValueError(f"model must contain exactly: {', '.join(sorted(required))}")
         return cls(**model)
+

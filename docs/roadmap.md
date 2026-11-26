@@ -1,4 +1,4 @@
-# VeyraLM roadmap
+# LLM Core roadmap
 
 Current authorization: rebranding and phases 3–4. Do not begin Phase 5.
 

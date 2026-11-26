@@ -1,4 +1,4 @@
-# VeyraLM
+# LLM Core
 
 An independent, CPU-first educational GPT-style language model project using Python
 and PyTorch. Development is in progress; no trained language model is available yet.
@@ -10,8 +10,8 @@ directory. uv installs PyTorch from the official CPU wheel index; CUDA packages
 are not needed. Use uv rather than plain pip to honor this index configuration.
 
 ```bash
-uv run --locked veyralm --help
-uv run --locked veyralm model-info --config configs/micro.json
+uv run --locked llm-core --help
+uv run --locked llm-core model-info --config configs/micro.json
 make check
 ```
 
@@ -33,13 +33,13 @@ Model counts are checked against actual instantiated models, including tied weig
 ## Tokenizer quick start
 
 ```bash
-uv run --locked veyralm tokenizer train \
+uv run --locked llm-core tokenizer train \
   --input tests/fixtures/training.txt --vocab-size 512 \
   --output artifacts/tokenizer.json
-uv run --locked veyralm tokenizer encode \
+uv run --locked llm-core tokenizer encode \
   --tokenizer artifacts/tokenizer.json --text "The robot reads." \
   --add-eod --output artifacts/ids.json
-uv run --locked veyralm tokenizer decode \
+uv run --locked llm-core tokenizer decode \
   --tokenizer artifacts/tokenizer.json --input artifacts/ids.json
 uv run --locked python examples/tokenizer_roundtrip.py
 ```
@@ -68,11 +68,11 @@ they do not estimate language model throughput or accuracy.
 ## Dataset and model quick start
 
 ```bash
-uv run --locked veyralm prepare-data \
+uv run --locked llm-core prepare-data \
   --input tests/fixtures/training.txt --output data/example \
   --vocab-size 257 --context-length 4 --seed 42
 uv run --locked python examples/data_model_forward.py
-uv run --locked veyralm model-info --config configs/tiny.json
+uv run --locked llm-core model-info --config configs/tiny.json
 ```
 
 Preparation requires a new output directory and fits BPE on the training split only.
@@ -97,9 +97,9 @@ See [dataset provenance](docs/dataset.md) before acquiring an external corpus.
 
 | Preset | Vocabulary | Context | Width | Layers | Heads | Batch | Verified parameters |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| VeyraLM Micro | 512 | 64 | 64 | 2 | 4 | 16 | 136,960 |
-| VeyraLM Tiny | 512 | 128 | 128 | 4 | 4 | 8 | 875,264 |
-| VeyraLM Small | 1024 | 256 | 256 | 6 | 8 | 2 | 5,066,752 |
+| LLM Core Micro | 512 | 64 | 64 | 2 | 4 | 16 | 136,960 |
+| LLM Core Tiny | 512 | 128 | 128 | 4 | 4 | 8 | 875,264 |
+| LLM Core Small | 1024 | 256 | 256 | 6 | 8 | 2 | 5,066,752 |
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), and
 [technical specification](docs/technical-spec.md). No PyPI publication is planned

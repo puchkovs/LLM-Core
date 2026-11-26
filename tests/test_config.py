@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from veyralm.config import ModelConfig
+from llm_core.config import ModelConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 

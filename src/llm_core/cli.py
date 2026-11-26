@@ -6,9 +6,9 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from veyralm import __version__
-from veyralm.config import ModelConfig
-from veyralm.tokenizer import ByteBPETokenizer
+from llm_core import __version__
+from llm_core.config import ModelConfig
+from llm_core.tokenizer import ByteBPETokenizer
 
 
 def _write_text(text: str, output: str | None) -> None:
@@ -56,7 +56,7 @@ def _tokenizer_command(args: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="veyralm", description="CPU-first VeyraLM tools")
+    parser = argparse.ArgumentParser(prog="llm-core", description="CPU-first LLMCore tools")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     info = commands.add_parser(
@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare-data":
-            from veyralm.data import PreparationConfig, prepare_data
+            from llm_core.data import PreparationConfig, prepare_data
 
             config = PreparationConfig(
                 vocab_size=args.vocab_size,
@@ -149,9 +149,9 @@ def main(argv: list[str] | None = None) -> int:
             _tokenizer_command(args)
             return 0
         config = ModelConfig.load(args.config)
-        from veyralm.model import VeyraLM
+        from llm_core.model import LLMCore
 
-        model = VeyraLM(config)
+        model = LLMCore(config)
         count = model.count_parameters()
         if count != config.expected_parameters:
             raise ValueError("actual parameter count disagrees with the architecture formula")
@@ -170,6 +170,6 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
     except (OSError, ValueError) as exc:
-        print(f"veyralm: {exc}", file=sys.stderr)
+        print(f"llm-core: {exc}", file=sys.stderr)
         return 2
     return 0

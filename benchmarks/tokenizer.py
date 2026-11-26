@@ -15,7 +15,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from veyralm.tokenizer import ByteBPETokenizer
+from llm_core.tokenizer import ByteBPETokenizer
 
 
 def main() -> None:
@@ -66,7 +66,7 @@ def main() -> None:
             subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True).strip()
         ),
         "tokenizer_source_sha256": hashlib.sha256(
-            (root / "src/veyralm/tokenizer.py").read_bytes()
+            (root / "src/llm_core/tokenizer.py").read_bytes()
         ).hexdigest(),
         "python": platform.python_version(),
         "platform": "Linux x86-64 remote container",

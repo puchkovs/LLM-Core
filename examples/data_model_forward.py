@@ -5,9 +5,9 @@ from pathlib import Path
 
 import torch
 
-from veyralm.config import ModelConfig
-from veyralm.data import BatchSampler, PreparationConfig, TokenWindows, prepare_data
-from veyralm.model import VeyraLM
+from llm_core.config import ModelConfig
+from llm_core.data import BatchSampler, PreparationConfig, TokenWindows, prepare_data
+from llm_core.model import LLMCore
 
 torch.manual_seed(42)
 torch.set_num_threads(2)
@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as temporary:
     prepared.validate_model(config)
     sampler = BatchSampler(TokenWindows(prepared.splits["train"], config.context_length), 2, 42)
     inputs, targets = sampler.next_batch()
-    model = VeyraLM(config)
+    model = LLMCore(config)
     logits, loss = model(inputs, targets)
     loss.backward()
     assert torch.isfinite(loss)

@@ -9,10 +9,10 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from veyralm.cli import main
-from veyralm.config import ModelConfig
-from veyralm.data import BatchSampler, PreparationConfig, TokenWindows, prepare_data
-from veyralm.model import CausalSelfAttention, TransformerBlock, VeyraLM
+from llm_core.cli import main
+from llm_core.config import ModelConfig
+from llm_core.data import BatchSampler, PreparationConfig, TokenWindows, prepare_data
+from llm_core.model import CausalSelfAttention, LLMCore, TransformerBlock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,7 +28,7 @@ def config():
 def test_actual_preset_counts_and_cpu_forward_backward(name, count):
     torch.manual_seed(12)
     config = ModelConfig.load(ROOT / f"configs/{name}.json")
-    model = VeyraLM(config)
+    model = LLMCore(config)
     assert model.count_parameters() == config.expected_parameters == count
     assert sum(p.numel() for p in model.parameters()) == count
     tokens = torch.randint(config.vocab_size, (2, 7))
@@ -44,7 +44,7 @@ def test_actual_preset_counts_and_cpu_forward_backward(name, count):
 
 def test_weight_tying_and_initialization(config):
     torch.manual_seed(9)
-    model = VeyraLM(config)
+    model = LLMCore(config)
     assert model.lm_head.weight is model.token_embedding.weight
     assert model.lm_head.bias is None
     for module in model.modules():
@@ -63,14 +63,14 @@ def test_weight_tying_and_initialization(config):
 
 def test_seeded_initialization_and_fp32_independent_of_global_default(config):
     torch.manual_seed(8)
-    a = VeyraLM(config)
+    a = LLMCore(config)
     torch.manual_seed(8)
-    b = VeyraLM(config)
+    b = LLMCore(config)
     assert all(torch.equal(x, y) for x, y in zip(a.parameters(), b.parameters(), strict=True))
     previous = torch.get_default_dtype()
     try:
         torch.set_default_dtype(torch.float64)
-        model = VeyraLM(config)
+        model = LLMCore(config)
         assert all(p.dtype == torch.float32 for p in model.parameters())
         assert model.token_embedding.weight is model.lm_head.weight
     finally:
@@ -79,7 +79,7 @@ def test_seeded_initialization_and_fp32_independent_of_global_default(config):
 
 def test_causal_invariance_for_all_prefixes(config):
     torch.manual_seed(4)
-    model = VeyraLM(config).eval()
+    model = LLMCore(config).eval()
     original = torch.randint(config.vocab_size, (2, config.context_length))
     with torch.inference_mode():
         expected, _ = model(original)
@@ -148,7 +148,7 @@ def test_pre_layernorm_residual_order(config):
 
 
 def test_dropout_is_disabled_during_evaluation(config):
-    model = VeyraLM(replace(config, dropout=0.5)).eval()
+    model = LLMCore(replace(config, dropout=0.5)).eval()
     tokens = torch.tensor([[1, 2, 3, 4]])
     first, _ = model(tokens)
     second, _ = model(tokens)
@@ -176,7 +176,7 @@ def test_dropout_is_disabled_during_evaluation(config):
 )
 def test_invalid_model_inputs(config, tokens):
     with pytest.raises(ValueError):
-        VeyraLM(config)(tokens)
+        LLMCore(config)(tokens)
 
 
 @pytest.mark.parametrize(
@@ -190,11 +190,11 @@ def test_invalid_model_inputs(config, tokens):
 )
 def test_invalid_targets(config, targets):
     with pytest.raises(ValueError):
-        VeyraLM(config)(torch.tensor([[1, 2]]), targets)
+        LLMCore(config)(torch.tensor([[1, 2]]), targets)
 
 
 def test_loss_is_mean_over_already_shifted_targets_and_context_limit(config):
-    model = VeyraLM(config)
+    model = LLMCore(config)
     sequence = torch.arange(config.context_length + 1).unsqueeze(0)
     logits, loss = model(sequence[:, :-1], sequence[:, 1:])
     expected = F.cross_entropy(logits.reshape(-1, config.vocab_size), sequence[:, 1:].reshape(-1))
@@ -203,7 +203,7 @@ def test_loss_is_mean_over_already_shifted_targets_and_context_limit(config):
     with pytest.raises(ValueError, match="context_length"):
         model(sequence)
     with pytest.raises(ValueError):
-        VeyraLM({})
+        LLMCore({})
 
 
 def test_raw_text_to_cpu_model_backward_without_training(tmp_path, config):
@@ -215,7 +215,7 @@ def test_raw_text_to_cpu_model_backward_without_training(tmp_path, config):
     prepared.validate_model(config)
     sampler = BatchSampler(TokenWindows(prepared.splits["train"], 8), 2, 17)
     inputs, targets = sampler.next_batch()
-    model = VeyraLM(config)
+    model = LLMCore(config)
     logits, loss = model(inputs, targets)
     assert logits.shape == (2, 8, 257)
     loss.backward()

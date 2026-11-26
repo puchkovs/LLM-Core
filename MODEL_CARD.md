@@ -1,4 +1,4 @@
-# VeyraLM model card — untrained architecture
+# LLM Core model card — untrained architecture
 
 ## Status
 
@@ -19,9 +19,9 @@ blocks, 4x GELU MLP, affine final LayerNorm and tied bias-free output head. CPU 
 
 | Variant | Width | Layers | Heads | Context | Vocabulary | Verified parameters |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| VeyraLM Micro | 64 | 2 | 4 | 64 | 512 | 136,960 |
-| VeyraLM Tiny | 128 | 4 | 4 | 128 | 512 | 875,264 |
-| VeyraLM Small | 256 | 6 | 8 | 256 | 1024 | 5,066,752 |
+| LLM Core Micro | 64 | 2 | 4 | 64 | 512 | 136,960 |
+| LLM Core Tiny | 128 | 4 | 4 | 128 | 512 | 875,264 |
+| LLM Core Small | 256 | 6 | 8 | 256 | 1024 | 5,066,752 |
 
 The tokenizer may exhaust merge pairs before the requested vocabulary size; model
 vocabulary must match the actual prepared tokenizer. See docs/model.md for details.

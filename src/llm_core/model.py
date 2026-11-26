@@ -1,10 +1,10 @@
-"""VeyraLM decoder-only Transformer, independently composed from PyTorch primitives."""
+"""LLMCore decoder-only Transformer, independently composed from PyTorch primitives."""
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 
-from veyralm.config import ModelConfig
+from llm_core.config import ModelConfig
 
 
 class CausalSelfAttention(nn.Module):
@@ -59,7 +59,7 @@ class TransformerBlock(nn.Module):
         return hidden + self.mlp(self.mlp_norm(hidden))
 
 
-class VeyraLM(nn.Module):
+class LLMCore(nn.Module):
     """Return (logits, optional mean next-token loss) for already-shifted targets.
 
     Initialization: all embedding/linear weights N(0, 0.02²), linear biases zero,

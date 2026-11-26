@@ -2,7 +2,7 @@
 
 ## Unreleased — 0.1.0.dev0
 
-- Added VeyraLM distribution, package and CLI identity while preserving Git history.
+- Added LLM Core distribution, package and CLI identity while preserving Git history.
 - Added reproducible UTF-8 preparation, train-only BPE, checked source manifests,
   uint16 memmaps, document-safe windows and restorable CPU batch sampling.
 - Added decoder-only Transformer, causal SDPA, tied weights, initialization, loss,

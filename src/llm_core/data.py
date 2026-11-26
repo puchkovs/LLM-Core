@@ -16,8 +16,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from veyralm.config import ModelConfig
-from veyralm.tokenizer import ByteBPETokenizer
+from llm_core.config import ModelConfig
+from llm_core.tokenizer import ByteBPETokenizer
 
 SPLITS = ("train", "validation", "test")
 DTYPE = np.dtype("<u2")

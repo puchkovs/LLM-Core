@@ -1,4 +1,4 @@
-name: VeyraLM CI
+name: LLMCore CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -15,6 +15,6 @@ jobs:
       - run: uv sync --locked --python 3.12
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
-      - run: uv run --locked pytest --cov=veyralm --cov-report=term-missing
-      - run: uv run --locked veyralm model-info --config configs/micro.json
+      - run: uv run --locked pytest --cov=llm-core --cov-report=term-missing
+      - run: uv run --locked llm-core model-info --config configs/micro.json
       - run: uv run --locked python -c "import torch; assert torch.version.cuda is None; assert not torch.cuda.is_available()"

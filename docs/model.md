@@ -1,4 +1,4 @@
-# VeyraLM decoder-only Transformer
+# LLM Core decoder-only Transformer
 
 The model is independently composed from PyTorch embeddings, Linear, LayerNorm,
 GELU, Dropout and functional scaled_dot_product_attention. No complete Transformer
@@ -29,11 +29,11 @@ Construction uses CPU FP32 even if the caller changed torch's global default dty
 ## API
 
 ```python
-from veyralm.config import ModelConfig
-from veyralm.model import VeyraLM
+from llm_core.config import ModelConfig
+from llm_core.model import LLMCore
 
 config = ModelConfig.load("configs/micro.json")
-model = VeyraLM(config)
+model = LLMCore(config)
 logits, loss = model(input_ids, targets)
 loss.backward()
 ```
@@ -58,9 +58,9 @@ For L blocks, width d, vocabulary V and context T:
 
 | Preset | Actual unique parameters | Estimated FP32 weight bytes |
 | --- | ---: | ---: |
-| VeyraLM Micro | 136,960 | 547,840 |
-| VeyraLM Tiny | 875,264 | 3,501,056 |
-| VeyraLM Small | 5,066,752 | 20,267,008 |
+| LLM Core Micro | 136,960 | 547,840 |
+| LLM Core Tiny | 875,264 | 3,501,056 |
+| LLM Core Small | 5,066,752 | 20,267,008 |
 
 Counts are verified programmatically against instantiated modules. Weight bytes are
 `4*P`, excluding gradients, activations, optimizer states, allocator overhead and

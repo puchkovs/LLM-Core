@@ -1,6 +1,6 @@
-# VeyraLM engineering instructions
+# LLM Core engineering instructions
 
-- Implement VeyraLM independently with Python 3.12, PyTorch primitives and NumPy.
+- Implement LLM Core independently with Python 3.12, PyTorch primitives and NumPy.
   No pretrained weights, complete Transformer classes or external core tokenizer.
 - Target Ubuntu x86-64, CPU FP32. Use `uv sync --locked`; CPU torch index is explicit.
   Never install global packages, CUDA dependencies or use sudo.
@@ -15,8 +15,8 @@
 - Read docs/roadmap.md and docs/architecture.md before continuing. Update state after
   verified phases; report blockers honestly. GitHub publication and CI success require
   remote verification, not a local workflow file.
-- Current authorization: restore/rebrand and phases 3–4. Stop before Phase 5 or any
-  long-running training. Later instructions can explicitly authorize subsequent phases.
+- Current authorization: restore/rebrand and phases 5–6. Stop before Phase 7 or any
+  long-running training. Do not train Small. Later instructions can explicitly authorize subsequent phases.
 - Preserve Git history; never rewrite old commits for branding changes.
 - Keep private operational reports and machine details outside the public repository.
 - Data artifacts must validate checksums, split/document boundaries and vocabulary.

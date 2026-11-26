@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from veyralm.tokenizer import EOD_ID, EOD_TEXT, ByteBPETokenizer
+from llm_core.tokenizer import EOD_ID, EOD_TEXT, ByteBPETokenizer
 
 
 @pytest.mark.parametrize(
@@ -220,7 +220,7 @@ def test_checksum_definition_is_independently_verified(tmp_path):
 
 
 def test_atomic_save_failure_keeps_existing_file(tmp_path, monkeypatch):
-    import veyralm.tokenizer as module
+    import llm_core.tokenizer as module
 
     path = tmp_path / "tokenizer.json"
     original = ByteBPETokenizer()

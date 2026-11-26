@@ -184,7 +184,7 @@ wheels = [
 ]
 
 [[package]]
-name = "veyralm"
+name = "llm_core"
 version = "0.1.0.dev0"
 source = { editable = "." }
 dependencies = [

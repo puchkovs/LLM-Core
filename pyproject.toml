@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "veyralm"
+name = "llm-core"
 version = "0.1.0.dev0"
 description = "An independent, CPU-friendly language model built from scratch with PyTorch."
 readme = "README.md"
@@ -12,7 +12,7 @@ license = "MIT"
 dependencies = ["torch>=2.5,<3", "numpy>=2,<3"]
 
 [project.scripts]
-veyralm = "veyralm.cli:main"
+llm-core = "llm_core.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1", "pytest-cov>=6,<8"]
@@ -40,8 +40,11 @@ line-length = 100
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.coverage.run]
-source = ["veyralm"]
+source = ["llm_core"]
 branch = true
 
 [tool.coverage.report]
 show_missing = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_core"]

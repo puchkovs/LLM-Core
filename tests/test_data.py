@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 import torch
 
-from veyralm.cli import main
-from veyralm.config import ModelConfig
-from veyralm.data import (
+from llm_core.cli import main
+from llm_core.config import ModelConfig
+from llm_core.data import (
     BatchSampler,
     PreparationConfig,
     TokenSplit,
@@ -18,7 +18,7 @@ from veyralm.data import (
     prepare_data,
     split_ranges,
 )
-from veyralm.tokenizer import ByteBPETokenizer
+from llm_core.tokenizer import ByteBPETokenizer
 
 
 def source(tmp_path, text, name="source.txt"):

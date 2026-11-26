@@ -5,7 +5,7 @@
 `config.py` owns immutable dataclass model configurations, strict JSON schema v1,
 validation, serialization, and an analytical parameter count. It does not construct
 a model. `cli.py` owns argument parsing and actionable exit codes. The package
-entry points are `veyralm` and `python -m veyralm`.
+entry points are `llm-core` and `python -m llm_core`.
 
 Python is constrained to 3.12, with Linux x86-64 as the tested installation target.
 `uv.lock` records exact dependencies. torch uses an explicit official CPU index;
