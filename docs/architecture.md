@@ -48,13 +48,14 @@ Fixed evaluation windows cover targets once, including short tails. See
 | Module | Responsibility |
 | --- | --- |
 | data.py | implemented: checksummed source, splits, train-only fit, token memmaps, windows, batches |
-| model.py | embeddings, causal SDPA, Pre-LN blocks, MLP, tied output head; no filesystem |
-| train.py | optimizer, controlled random state, validation, metrics |
-| checkpoint.py | atomic versioned state, safe restoration and compatibility checks |
-| generate.py | autoregression and sampling with explicit model/config |
-| evaluate.py | token-weighted cross entropy, perplexity and smoothed bigram |
-| benchmark.py | measured CPU throughput, RSS and checkpoint size |
+| model.py | implemented: embeddings, causal SDPA, Pre-LN blocks, MLP, tied output head; no filesystem |
+| train.py | future: optimizer, controlled random state, validation, metrics |
+| checkpoint.py | future: atomic versioned state, safe restoration and compatibility checks |
+| generate.py | future: autoregression and sampling with explicit model/config |
+| evaluate.py | future: token-weighted cross entropy, perplexity and smoothed bigram |
+| benchmark.py | future: measured CPU throughput, RSS and checkpoint size |
 
-The tokenizer does not import torch or depend on the future model. CLI imports
+The tokenizer does not import torch or depend on the model. CLI imports
 implemented features only. Model dimensions, weight tying and bias assumptions use
-P = L(12d²+13d) + (V+T+2)d; actual tensor counts are a Phase 4 acceptance gate.
+P = L(12d²+13d) + (V+T+2)d; actual tensor counts pass for all three presets.
+See [model.md](model.md) for initialization, tensor/loss contracts and correctness tests.

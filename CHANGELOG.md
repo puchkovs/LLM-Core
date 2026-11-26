@@ -2,6 +2,12 @@
 
 ## Unreleased — 0.1.0.dev0
 
+- Added VeyraLM distribution, package and CLI identity while preserving Git history.
+- Added reproducible UTF-8 preparation, train-only BPE, checked source manifests,
+  uint16 memmaps, document-safe windows and restorable CPU batch sampling.
+- Added decoder-only Transformer, causal SDPA, tied weights, initialization, loss,
+  actual model-info counts and mathematical output/gradient reference tests.
+
 - Added Python 3.12 / uv packaging with official CPU PyTorch dependency resolution.
 - Added strict Micro, Tiny and Small configurations and analytical parameter counts.
 - Added deterministic byte-level BPE with exact bytes, explicit EOD, document-aware

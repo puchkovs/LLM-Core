@@ -24,3 +24,6 @@
   not receive duplicate weighting.
 - Do not publish v0.1.0 until final acceptance gates pass. Never claim hosted CI or
   remote publication without observing success.
+- Phases 3–4 are now implemented: read docs/data-pipeline.md and docs/model.md for
+  the exact data/model contracts. A model forward returns (logits, optional loss);
+  targets are already shifted. Match model vocabulary to actual prepared BPE size.

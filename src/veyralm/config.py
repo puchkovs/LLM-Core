@@ -1,4 +1,4 @@
-"""Strict, versioned configuration for the planned decoder-only model."""
+"""Strict, versioned configuration for the decoder-only model."""
 
 import json
 import math

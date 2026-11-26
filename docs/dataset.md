@@ -6,7 +6,7 @@ The source file page was verified on 2026-11-26; it reports approximately 1.06 M
 The source repository's current commit was resolved to
 `6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e` on that date.
 
-Acquire separately in Phase 3 (not executed in this session):
+Acquire separately before a real-corpus experiment (not executed in this session):
 
 ```bash
 mkdir -p data
@@ -27,7 +27,7 @@ here; the repository software license is not a blanket dataset license. No corpu
 external excerpts or derived model weights are bundled. Review source/edition terms
 before redistribution. Tests and timing inputs are original synthetic text.
 
-Phase 3 must define minimal normalization (initial preference: none), a deterministic
-90/5/5 split without cutting UTF-8 code points, train-only BPE, and source-level
-duplicate diagnostics. Whole documents are preferred where practical. Do not infer
-split independence solely from contiguous offsets; repeated passages need reporting.
+The implemented pipeline uses no normalization, deterministic 90/5/5 targets,
+UTF-8-safe boundaries, train-only BPE and duplicate probes. Whole documents are used
+when practical. Do not infer split independence solely from offsets; inspect reported
+repeated passages. See [data-pipeline.md](data-pipeline.md) for exact contracts.

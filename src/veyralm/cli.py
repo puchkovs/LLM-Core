@@ -59,7 +59,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="veyralm", description="CPU-first VeyraLM tools")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
-    info = commands.add_parser("model-info", help="validate config and show analytical counts")
+    info = commands.add_parser(
+        "model-info", help="instantiate model and report actual parameter count"
+    )
     info.add_argument("--config", required=True)
     prepare = commands.add_parser(
         "prepare-data", help="split UTF-8 sources and prepare token memmaps"
@@ -147,12 +149,22 @@ def main(argv: list[str] | None = None) -> int:
             _tokenizer_command(args)
             return 0
         config = ModelConfig.load(args.config)
+        from veyralm.model import VeyraLM
+
+        model = VeyraLM(config)
+        count = model.count_parameters()
+        if count != config.expected_parameters:
+            raise ValueError("actual parameter count disagrees with the architecture formula")
         print(
             json.dumps(
                 {
                     "model": asdict(config),
                     "expected_parameters": config.expected_parameters,
-                    "count_kind": "analytical; model not implemented yet",
+                    "parameter_count": count,
+                    "context_length": config.context_length,
+                    "vocab_size": config.vocab_size,
+                    "estimated_fp32_weight_bytes": count * 4,
+                    "count_kind": "actual parameters; FP32 weight bytes are theoretical",
                 },
                 indent=2,
             )

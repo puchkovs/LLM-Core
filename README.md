@@ -15,7 +15,7 @@ uv run --locked veyralm model-info --config configs/micro.json
 make check
 ```
 
-Model counts are analytical until Phase 4 implements and checks the actual model.
+Model counts are checked against actual instantiated models, including tied weights.
 
 ## Implemented features
 
@@ -23,7 +23,11 @@ Model counts are analytical until Phase 4 implements and checks the actual model
   encoding, document isolation, and exact byte round trips.
 - Explicit EOD token, versioned JSON serialization, strict validation, checksum,
   and atomic tokenizer saves.
-- Strict model configurations, analytical parameter counts, tokenizer CLI, tests
+- Reproducible dataset preparation: train-only BPE, source checksums, document-safe
+  splits/windows, uint16 memmaps, restorable random batches and fixed evaluation windows.
+- Decoder-only Transformer: learned embeddings, causal multi-head SDPA, Pre-LN
+  residual blocks, GELU MLP and tied token embedding/output weights.
+- Strict model configurations, actual parameter counts, data/tokenizer CLI, tests
   and a CPU CI workflow (remote execution status is tracked separately).
 
 ## Tokenizer quick start
@@ -42,7 +46,7 @@ uv run --locked python examples/tokenizer_roundtrip.py
 
 Repeat `--input` in `tokenizer train` for separate training documents. The CLI
 does not split a corpus: callers must supply **training data only**. Dataset
-  preparation is available through `prepare-data`. Inputs are not normalized;
+preparation is available through `prepare-data`. Inputs are not normalized;
 CRLF, NUL and Unicode are preserved. Requested vocabulary is an upper bound and
 the actual vocabulary is reported. A 512-token vocabulary has 256 byte tokens,
 255 learned merges and one EOD token, if enough pairs exist.
@@ -61,19 +65,41 @@ source revision and peak process RSS to `benchmarks/tokenizer-results.json`.
 These measurements concern the straightforward tokenizer algorithm only;
 they do not estimate language model throughput or accuracy.
 
+## Dataset and model quick start
+
+```bash
+uv run --locked veyralm prepare-data \
+  --input tests/fixtures/training.txt --output data/example \
+  --vocab-size 257 --context-length 4 --seed 42
+uv run --locked python examples/data_model_forward.py
+uv run --locked veyralm model-info --config configs/tiny.json
+```
+
+Preparation requires a new output directory and fits BPE on the training split only.
+This small fixture uses a byte-only vocabulary for a usable short-context smoke test.
+For real corpora, request a larger vocabulary and match the model to the actual
+prepared vocabulary. Sources remain in supplied order. Default split targets are
+90/5/5; whole-document mode targets document counts, character mode targets Unicode
+characters. Duplicate probes are reported; they are not exhaustive deduplication.
+See [data contracts](docs/data-pipeline.md) and [model API](docs/model.md).
+
+`data_model_forward.py` performs a raw-text-to-batch forward/backward check without
+an optimizer step. `model-info` reports actual parameter count and theoretical FP32
+weight bytes; this byte estimate is not peak process memory.
+
 ## Current limits
 
-The Transformer, model training, checkpoints, generation,
+Model training, checkpoints, generation,
 evaluation and model benchmarks are not implemented. No model quality or
 model performance results are claimed. The BPE implementation rescans its input
 for each merge and is intended as a correctness baseline on bounded corpora.
 See [dataset provenance](docs/dataset.md) before acquiring an external corpus.
 
-| Preset | Vocabulary | Context | Width | Layers | Heads | Batch | Expected parameters |
+| Preset | Vocabulary | Context | Width | Layers | Heads | Batch | Verified parameters |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Micro | 512 | 64 | 64 | 2 | 4 | 16 | 136,960 |
-| Tiny | 512 | 128 | 128 | 4 | 4 | 8 | 875,264 |
-| Small | 1024 | 256 | 256 | 6 | 8 | 2 | 5,066,752 |
+| VeyraLM Micro | 512 | 64 | 64 | 2 | 4 | 16 | 136,960 |
+| VeyraLM Tiny | 512 | 128 | 128 | 4 | 4 | 8 | 875,264 |
+| VeyraLM Small | 1024 | 256 | 256 | 6 | 8 | 2 | 5,066,752 |
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), and
 [technical specification](docs/technical-spec.md). No PyPI publication is planned

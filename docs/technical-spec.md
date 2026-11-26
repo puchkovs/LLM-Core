@@ -47,7 +47,7 @@ Development target: approximately 2–3 days for a functional MVP, excluding pot
 
 Repository description:
 
-A lightweight GPT-style language model built from scratch with PyTorch, featuring custom BPE tokenization, reproducible training, evaluation, and CPU-friendly inference.
+An independent, CPU-friendly language model built from scratch with PyTorch, featuring custom BPE tokenization, a decoder-only Transformer, reproducible training, and evaluation.
 
 Repository topics:
 
@@ -57,7 +57,7 @@ Repository topics:
 - llm
 - transformer
 - pytorch
-- gpt
+- language-model
 - tokenizer
 - nlp
 - python
