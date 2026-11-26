@@ -40,6 +40,16 @@ full attached license and a separate license copy are retained with runtime arti
 This free noncommercial delivery retains those conditions; it does not relicense
 PG branding or literary content as MIT. Corpus files are absent from source Git.
 
+The catalog and permission/license policy were rechecked on 2026-11-26. Source
+credit here is an acknowledgement, not product branding. The free delivery keeps
+the complete original, attached full license and a prominent notice beside the
+extracted/prepared artifacts; downstream redistribution must retain applicable
+conditions. No rights are inferred from the mirror's software license. The original
+English work was published in 1865 and its author died in 1898; the ordinary UK
+literary term is life plus 70 years ([official guidance](https://www.gov.uk/copyright/how-long-copyright-lasts)).
+That supports expiry of the underlying literary copyright in the author's home
+jurisdiction; it is not a worldwide claim about every edition or added material.
+
 ## Reproduction
 
 ```bash

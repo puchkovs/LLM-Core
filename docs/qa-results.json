@@ -1,10 +1,10 @@
 {
   "format_version": 1,
   "date": "2026-11-26",
-  "restored_head": "8320768245143d21c790fa9fec312d6aaa6e867a",
-  "restored_commit_count": 15,
-  "baseline_tests": 281,
-  "final_tests": 319,
+  "restored_head": "d44b79a4f23f652e510f7e729644d9408afa411a",
+  "restored_commit_count": 18,
+  "baseline_tests": 319,
+  "final_tests": 325,
   "coverage_percent": 95.21012200632626,
   "coverage_branch_accounting": true,
   "model_coverage_percent": 100,
@@ -22,13 +22,19 @@
     "tiny": 875264,
     "small": 5066752
   },
-  "phase_7": "partial: natural-corpus EXP-003/004 deferred",
+  "phase_7": "complete for bounded synthetic and natural-language protocol",
   "phase_8": "complete locally",
   "hosted_ci": "not run; no publication attempted",
-  "phase_9": "not started",
+  "phase_9": "release candidate preparation complete locally; remote gates pending",
   "known_software_release_blockers": [],
-  "experimental_release_blockers": [
-    "natural-corpus source/edition licensing and experiments unverified"
+  "experimental_release_blockers": [],
+  "environment": "remote Debian 13.7 x86_64 CPU; not local Ubuntu",
+  "publication_review_findings": [
+    "Historical docs/session-report.md retains operational material in immutable earlier commits; review before public push."
   ],
-  "environment": "remote Debian 13.7 x86_64 CPU; not local Ubuntu"
+  "remote_ci": "pending; local equivalents are not hosted execution",
+  "final_tag": "not created",
+  "publication_attempted": false,
+  "artifact_verification": "source hashes and repeated preparation verified; all natural and synthetic held-out metrics exactly reproduced from retained checkpoints; all 24 natural generations reproduced",
+  "wheel_verification": "fresh isolated environment, CPU-only locked dependencies; pip check and full CLI workflow passed"
 }
