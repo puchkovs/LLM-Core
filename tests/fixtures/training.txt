@@ -1,0 +1,4 @@
+The quiet robot reads a map beside the window.
+The map shows a river, a bridge, and a small garden.
+Each morning the robot writes a new sentence in a blue notebook.
+Тихий робот читает карту. Рядом река и небольшой сад.
