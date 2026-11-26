@@ -1,0 +1,90 @@
+{
+  "purpose": "synthetic smoke-trained functional generation, not general language competence",
+  "inference_commit": "c2b377ec39f67b922c70046e684b30ce2be26cc0",
+  "training_commit": "6316297134ddb46ab8eeb48741fafd1c2444956f",
+  "checkpoint_step": 120,
+  "checkpoint_sha256": "e41c5ee3b8a5e59e8846337e020d54f998a2e2d5c629dd4a9b637b5fd146b1e1",
+  "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+  "cpu_threads": 2,
+  "global_torch_rng_unchanged": true,
+  "examples": [
+    {
+      "prompt": "The quiet robot ",
+      "config": {
+        "max_new_tokens": 12,
+        "greedy": true,
+        "temperature": 1.0,
+        "top_k": null,
+        "top_p": null,
+        "seed": 42,
+        "utf8_errors": "replace"
+      },
+      "result": {
+        "prompt_ids": [
+          265,
+          414,
+          412,
+          417
+        ],
+        "generated_ids": [
+          363,
+          423,
+          381,
+          418,
+          435,
+          363,
+          423,
+          381,
+          418,
+          435,
+          363,
+          423
+        ],
+        "text": "The quiet robot inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the ",
+        "completion_text": "inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the ",
+        "stopped_on_eod": false
+      },
+      "seed_repeat_identical": true,
+      "cli_matches_api": true
+    },
+    {
+      "prompt": "The curious reader ",
+      "config": {
+        "max_new_tokens": 12,
+        "greedy": false,
+        "temperature": 0.8,
+        "top_k": 20,
+        "top_p": 0.9,
+        "seed": 42,
+        "utf8_errors": "replace"
+      },
+      "result": {
+        "prompt_ids": [
+          265,
+          99,
+          319,
+          375
+        ],
+        "generated_ids": [
+          427,
+          404,
+          363,
+          423,
+          438,
+          435,
+          363,
+          435,
+          405,
+          362,
+          434,
+          431
+        ],
+        "text": "The curious reader flower beside the harborinspects a basket beside the .\nThe cheerful teacher inspects a teacher studies a picture beside the windowwriter ",
+        "completion_text": "flower beside the harborinspects a basket beside the .\nThe cheerful teacher inspects a teacher studies a picture beside the windowwriter ",
+        "stopped_on_eod": false
+      },
+      "seed_repeat_identical": true,
+      "cli_matches_api": true
+    }
+  ]
+}

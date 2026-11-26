@@ -1,4 +1,4 @@
-name: LLMCore CI
+name: LLM Core CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read

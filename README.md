@@ -91,7 +91,9 @@ Run wall time: 2.572 s; end-to-end training throughput: 47,773 tokens/s includin
 validation/I/O; peak whole-process RSS: 342,284 KiB. These are measurements from a
 remote Linux container, not a typical laptop measurement.
 The separate 80-update debug single-batch test reduced loss 6.257220 -> 0.000857.
-Full configurations, identities and the measured implementation commit are in
+Actual trained-checkpoint output and seeded CLI/API agreement are in
+[generation-examples.json](docs/generation-examples.json). Full configurations,
+identities and the measured training implementation commit are in
 [smoke-results.json](docs/smoke-results.json). Old tokenizer-only measurements remain
 in benchmarks/tokenizer-results.json with their original revision/hashes.
 

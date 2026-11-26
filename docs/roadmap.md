@@ -54,3 +54,14 @@ requires fixed total LR horizon and matching algorithmic config/environment; pat
 may move only with matching data identities. Copy the full run to retain historical
 best.pt. Use --stop-after to bound continuation. All runtime datasets/logs/weights
 remain ignored by Git. Public source contains no private operational reports.
+
+## Verified implementation revisions
+
+- `efa171f`: final distribution/package/CLI identity, all 192 restored tests pass.
+- `6316297`: CPU training, validation, safe checkpoints and exact resume.
+- `14a5b31`: measured synthetic Micro run and debug overfit.
+- `c2b377e`: generation, resume-state hardening and complete 281-test verification.
+
+See generation-examples.json for actual trained-checkpoint output, exact repeat
+under a fixed seed, unchanged global torch RNG and independent CLI/API agreement.
+The full commit hashes are available in Git log and the measured result files.
