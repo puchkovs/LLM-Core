@@ -6,7 +6,7 @@ Authorized session scope: phases 0–2. Do not begin phase 3 in this session.
 | --- | --- | --- |
 | 0 | environment, specification, budgets, naming, dataset source | remote audit and design complete; local Ubuntu audit deferred |
 | 1 | packaging, CPU dependencies, configs, CLI, tests, CI, GitHub | local foundation verified; remote creation/push/CI blocked by authentication |
-| 2 | independent byte BPE, serialization, CLI, tests, timing | in progress |
+| 2 | independent byte BPE, serialization, CLI, tests, timing | complete: 119 tests pass, CLI round trip verified, timings recorded |
 | 3 | reproducible dataset pipeline | not started |
 | 4 | decoder-only Transformer and mathematical tests | not started |
 | 5 | training, checkpoints, resume, overfit | not started |
@@ -25,10 +25,17 @@ non-overlap, document isolation, explicit EOD, strict serialized schema/checksum
 vocabulary exhaustion, CLI train/encode/decode round trip, bounded timings, lint and
 tests. Keep actual features separate from the final MVP specification.
 
-## Next authorized-session tasks
+## Latest verified implementation
 
-Finish and verify Phase 2. Preserve a clean commit and accurate continuation state.
-Publish only if expected account authentication and a safe empty target are verified.
+Implementation commit: `972720dcbc29e2234c621816e5e4d187d697b61f`.
+Foundation commit: `712ef3c13a24b6a04eb286ae89ae91d34f799024`.
+119 tests pass; Ruff lint and formatting pass. Coverage including branch accounting:
+99% overall, 99% tokenizer, 100% CLI and configuration. Package sdist/wheel build and
+isolated wheel entry points verified. No Phase 3 implementation has started.
+
+Next unblocked work in this session: preserve measured results and handoff archive.
+Remote creation, push and Actions require GitHub authentication; do not report them
+as completed. See docs/session-report.md for reproduction and publication instructions.
 
 ## Next development phase (requires a new instruction)
 

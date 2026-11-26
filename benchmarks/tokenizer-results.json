@@ -1,0 +1,70 @@
+{
+  "benchmark": "tokenizer-v1",
+  "timestamp_utc": "2026-11-26T08:35:18.785308+00:00",
+  "git_commit": "972720dcbc29e2234c621816e5e4d187d697b61f",
+  "working_tree_clean": true,
+  "tokenizer_source_sha256": "74e18a4f35c542b31de3de0f96fc60b969510582eacad1340c592f55da89efdc",
+  "python": "3.12.14",
+  "platform": "Linux x86-64 remote container",
+  "seed": 2026,
+  "peak_process_rss_kib": 14976,
+  "method": "perf_counter wall time; pure Python; no external corpus; no torch import",
+  "results": [
+    {
+      "input_bytes": 16384,
+      "documents": 1,
+      "input_sha256": "59e4049e5942baacfff7639c3b2b41f2f666fd9461500d6ce0d4d90e752aa5fd",
+      "requested_vocab_size": 512,
+      "actual_vocab_size": 512,
+      "tokenizer_checksum": "9b4bef832182773b1be625390a19ee33a06908e6476511e332ef9a4c79a320c1",
+      "encoded_tokens": 1244,
+      "repetitions": 3,
+      "train_seconds": [
+        0.17319217699991896,
+        0.17087554599993382,
+        0.16705130200011808
+      ],
+      "encode_seconds": [
+        0.1445111780001298,
+        0.15006696799991914,
+        0.1462176739998995
+      ],
+      "decode_seconds": [
+        0.00022270800013757253,
+        0.00022203700018508243,
+        0.00024005300019780407
+      ],
+      "train_median_seconds": 0.17087554599993382,
+      "encode_median_seconds": 0.1462176739998995,
+      "decode_median_seconds": 0.00022270800013757253
+    },
+    {
+      "input_bytes": 65536,
+      "documents": 1,
+      "input_sha256": "46cb49d92d132f1b103d6f387d07ad61bf2b245669a76e06b9b23e48e188a777",
+      "requested_vocab_size": 512,
+      "actual_vocab_size": 512,
+      "tokenizer_checksum": "aa14d0fd58906e926337ea95b2c3c16e502d92873ef8c5a221a48c9db080c21e",
+      "encoded_tokens": 5388,
+      "repetitions": 3,
+      "train_seconds": [
+        0.7593181489999097,
+        0.7538594689999627,
+        0.7233294369998475
+      ],
+      "encode_seconds": [
+        0.6385465169998952,
+        0.6236253320000742,
+        0.6666784239998833
+      ],
+      "decode_seconds": [
+        0.001253121999980067,
+        0.0011341269998865755,
+        0.0010123780000412808
+      ],
+      "train_median_seconds": 0.7538594689999627,
+      "encode_median_seconds": 0.6385465169998952,
+      "decode_median_seconds": 0.0011341269998865755
+    }
+  ]
+}
