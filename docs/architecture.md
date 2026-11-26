@@ -52,8 +52,8 @@ Fixed evaluation windows cover targets once, including short tails. See
 | train.py | implemented: optimizer, controlled random state, validation, metrics |
 | checkpoint.py | implemented: atomic versioned state, safe restoration and compatibility checks |
 | generate.py | implemented: autoregression and sampling with explicit model/config |
-| evaluate.py | future: token-weighted cross entropy, perplexity and smoothed bigram |
-| benchmark.py | future: measured CPU throughput, RSS and checkpoint size |
+| evaluate.py | implemented: shared exact-target evaluator and sparse smoothed bigram |
+| benchmark.py | implemented: bounded model-only CPU timings, RSS and checkpoint size |
 
 The tokenizer does not import torch or depend on the model. CLI imports
 implemented features only. Model dimensions, weight tying and bias assumptions use
@@ -73,4 +73,26 @@ Generation consumes a model/tokenizer and GenerationConfig. Its local CPU genera
 does not modify global sampling state. Ranked top-k then nucleus filtering includes
 the threshold-crossing token; model mode and UTF-8 output policies are explicit.
 The generate CLI loads validated trained weights independently of the original corpus.
-See inference.md. Phase 7 evaluation/baseline and model benchmarks remain unimplemented.
+See inference.md and evaluation.md. Evaluation, sparse baseline and bounded CPU
+benchmarks are implemented; natural-corpus experiments remain incomplete.
+
+## Evaluation and experiments (phases 7–8)
+
+`evaluate.py` defines EvaluationConfig, structured checkpoint comparison and the
+independent BigramBaseline. `train.validate` delegates to evaluate_model, preserving
+validation-only selection. Both evaluators use TokenWindows.evaluation_windows;
+short tails are weighted by target count. Tokenizer/data/model/checkpoint identities
+are checked before scoring. Test metrics never flow into the trainer.
+
+`benchmark.py` separates setup from measured model operations, preserves caller
+RNG/thread settings and optimizes a copy without altering checkpoint files.
+`experiments.py` owns original synthetic fixtures and append-only local JSONL
+provenance; unmeasured metrics are null. examples/run_experiments.py executes bounded
+train-only baseline, Micro memorization, Micro/Tiny training and CPU measurements.
+No tracking service, extra dependency or external corpus is required.
+
+examples/cli_smoke.py exercises the public executable in subprocesses, including
+interrupted/resumed training. examples/verify_wheel.py builds both distributions,
+installs the wheel and locked CPU runtime in a separate environment and reruns the
+CLI pipeline. See evaluation.md for exact contracts and experiments.md for measured
+results and the remaining natural-corpus experiment blocker.

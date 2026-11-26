@@ -1226,10 +1226,10 @@ Do not publish a release if required acceptance criteria remain unverified.
 
 ## 26. CURRENT IMPLEMENTATION SCOPE
 
-Restore existing history, adopt LLM Core identity, implement Phase 5 CPU training,
-validated checkpoints and exact resume, and Phase 6 autoregressive generation.
-Only bounded synthetic smoke training is authorized. Do not train Small or begin
-Phase 7. Operational delivery reports stay outside the public repository.
+Preserve the implemented phases 0–6 and all historical commits. Current scope is
+Phase 7 evaluation/experiments and Phase 8 quality assurance with bounded CPU runs.
+Do not publish, start Phase 9, train Small or perform unrestricted training.
+Operational delivery reports stay outside the public repository.
 
 ## 27. VERIFIED TRAINING AND INFERENCE CONTRACTS
 
@@ -1244,4 +1244,30 @@ GenerationConfig supports greedy or temperature/top-k/top-p with local seeded CP
 RNG, context truncation, explicit EOD/empty-prompt behavior and UTF-8 error policy.
 Top-p includes the crossing token after top-k normalization. No KV cache is used.
 See training.md and inference.md for the complete implemented contracts.
-Phase 7 remains unimplemented; the MVP acceptance gates are not all satisfied.
+Phase 7 infrastructure and synthetic experiments are implemented; natural-corpus
+EXP-003/004 remain deferred pending source/edition licensing verification. The MVP
+release gates are not all satisfied.
+
+
+## 28. IMPLEMENTED EVALUATION AND QUALITY CONTRACTS
+
+EvaluationConfig v1 selects train/validation/test, fixed-window limit, CPU threads,
+seed and positive add-alpha smoothing. CLI evaluate emits human or JSON output;
+checkpoint/dataset/tokenizer/vocabulary compatibility is mandatory. Each document
+contributes N-1 targets, including EOD; short tails use actual token weighting.
+Perplexity is exp(total negative log likelihood / actual targets). Fixed context
+resets are documented in evaluation.md. The independent sparse bigram fits training
+transitions only and scores exactly the same held-out targets.
+
+CLI benchmark records bounded warmup/measured samples for initialization, forward,
+full AdamW update and fixed-length model-only greedy generation. Setup/tokenization
+are excluded from timed operations. RSS is whole-process high-water, not theoretical
+weight storage. Checkpoint size is measured from the actual file. Local JSONL stores
+real configs, revision, identities, versions and measurements, with nulls for absent
+values. See experiments.md and phase7-results.json for synthetic EXP-001..005;
+no general-language or natural-corpus quality result is claimed.
+
+Phase 8 verifies the complete public CLI path, including partial training and resume,
+Unicode byte decoding, checkpoint generation, evaluation and benchmarking. CI runs
+CPU-only locked dependencies, Ruff, coverage and a separate installed-wheel pipeline.
+Hosted CI is unverified until actually executed after a later publication session.

@@ -27,3 +27,19 @@ def test_experiment_record_identity_provenance_and_missing_metrics(tmp_path):
 def test_reject_fabricated_provenance_or_invalid_metrics(tmp_path, measurements):
     with pytest.raises(ValueError):
         record_experiment(tmp_path / "ledger.jsonl", "EXP-001", measurements)
+
+
+def test_original_fixture_reproducibility_and_rng_isolation():
+    import random
+
+    from llm_core.experiments import synthetic_text
+
+    state = random.getstate()
+    text = synthetic_text(seed=11, sentences=30)
+    assert text == synthetic_text(seed=11, sentences=30)
+    assert text != synthetic_text(seed=12, sentences=30)
+    assert text.count("\n") == 30
+    assert random.getstate() == state
+    for options in ({"sentences": 0}, {"seed": True}, {"sentences": 1.5}):
+        with pytest.raises(ValueError):
+            synthetic_text(**options)

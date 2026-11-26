@@ -36,3 +36,15 @@
   and sampler state. Generation uses a dedicated RNG and restores model mode.
 - Record measured smoke results with configs, source identities and actual revision.
   Synthetic output is a functionality demonstration, not general language quality.
+
+- Phase 7 evaluation/bigram/benchmark infrastructure and synthetic EXP-001..005 are
+  implemented; natural-corpus EXP-003/004 remain incomplete pending source/edition
+  rights verification. Read docs/evaluation.md and docs/experiments.md before work.
+- Count each fixed-window target once, include short tails and EOD, exclude each
+  document's first token; fit bigram counts only on training spans. Never select
+  parameters/checkpoints on test metrics. Preserve old validate() output keys.
+- Keep model-only timings separate from end-to-end throughput; RSS includes the
+  full process and can retain an inherited floor. Do not call FP32 byte estimates
+  measured memory. Record unmeasured experiment fields as null.
+- Phase 8 includes public CLI and separately installed-wheel pipelines. Hosted CI
+  remains unverified, and Phase 9/publication are not authorized in this session.

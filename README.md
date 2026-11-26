@@ -32,6 +32,8 @@ PyTorch CPU index; plain pip does not honor this uv index configuration.
   structured metrics, best/latest atomic checkpoints and same-environment exact resume.
 - Seeded generation, greedy/temperature/top-k/top-p, sliding context, EOD stopping
   and explicit partial-UTF-8 handling.
+- Exact target-weighted held-out evaluation, independent smoothed bigram baseline,
+  local experiment records and bounded CPU initialization/training/inference benchmarks.
 
 ## Bounded end-to-end demonstration
 
@@ -99,10 +101,25 @@ in benchmarks/tokenizer-results.json with their original revision/hashes.
 
 ## Limits and license
 
-Only bounded synthetic training is verified. Generalization, held-out test metrics,
-bigram comparison, longer corpus experiments and broad performance evaluation remain
-future work. No v0.1.0 release is published; see [roadmap](docs/roadmap.md) and
+Bounded synthetic Micro and Tiny training, held-out metrics and bigram comparison
+are verified; [experiments](docs/experiments.md) contain measured results and limits.
+Natural-corpus EXP-003/004 remain incomplete pending source/edition rights review.
+No v0.1.0 release is published; see [roadmap](docs/roadmap.md) and
 [model card](MODEL_CARD.md). Small has only architecture/CPU forward-backward checks.
 
 MIT software license. External corpus editions require separate licensing review.
 No external text corpus or pretrained weights are bundled in the source repository.
+
+## Evaluation and quality checks
+
+```bash
+uv run llm-core evaluate --checkpoint runs/demo/train/best.pt \
+  --dataset runs/demo/prepared --split test --json
+uv run llm-core benchmark --config configs/micro.json --threads 2 --json
+uv run python examples/cli_smoke.py --output runs/cli-check
+uv run python examples/verify_wheel.py
+```
+
+Use the actual prepared dataset directory from your run. See [evaluation contracts](docs/evaluation.md).
+The wheel check builds and installs into a separate environment before running the
+complete CLI workflow; no GPU, paid service or external dataset is required.

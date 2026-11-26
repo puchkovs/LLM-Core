@@ -154,7 +154,7 @@ def main() -> None:
             "training_config": config,
         }
         del trainer
-    # EXP-005: each model benchmark runs in a fresh process for its process-RSS measurement.
+    # EXP-005: each benchmark uses a fresh CLI process; RSS may retain an inherited floor.
     benchmarks = {}
     for name, entry in trained.items():
         command = [
