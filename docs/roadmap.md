@@ -39,8 +39,10 @@ has been performed. Hosted CI has not run. Local checks used remote Debian/Linux
 and CPU PyTorch; the owner's Ubuntu hardware remains unverified.
 
 Verified implementation history: `d3fc1f2` rebranding, `5e92aff` data pipeline,
-`2db900e` decoded-source integrity. The next model commit records Phase 4; `git log`
-is authoritative for the latest hash, without requiring self-referential commit IDs.
+`2db900e` decoded-source integrity, and
+`d32b41eb9b85a5646a359ba9047cba123e329b3c` complete model implementation.
+`git log` is authoritative for the latest hash, without requiring self-referential
+commit IDs in subsequent documentation commits.
 
 ## Next task: Phase 5 (requires authorization)
 
