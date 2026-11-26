@@ -2,7 +2,7 @@
 
 LLM Core is experimental local CPU software. It is not a hosted service, security
 sandbox or validated assistant. No security support SLA or comprehensive audit is
-claimed. Version 0.1.0 is prepared as a release candidate, not publicly released.
+claimed. Version 0.1.0 is an experimental software release.
 
 Only load checkpoints from sources you trust. Loading uses CPU placement and
 `weights_only=True`, validates schema/configuration/tensors and never enables

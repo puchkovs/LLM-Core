@@ -52,6 +52,6 @@ artifacts belong in a separate delivery artifact directory. Plotting is optional
 
 ## Release discipline
 
-Version 0.1.0 metadata is prepared, not a public-release claim. Do not create the
-final v0.1.0 tag or publish packages until actual remote CI and remaining publication
-audit gates are resolved. Local workflow success does not establish hosted success.
+Releases require a full-history publication/license audit, local checks, installed
+package verification and actual hosted CI for the release revision. Preserve old
+commits and required attribution. PyPI publication requires separate authorization.

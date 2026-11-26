@@ -4,7 +4,7 @@
 
 Project: LLM Core. Distribution/CLI: llm-core. Import: llm_core. Version: 0.1.0.
 Software license: MIT. Destination: https://github.com/puchkovs/LLM-Core.
-Status: release candidate, locally verified; no public release or final tag.
+Status: v0.1.0 experimental software release; local and hosted CI verified.
 Remote CI and publication remain independent mandatory release gates.
 
 The implementation is standalone Python/PyTorch/NumPy, with no pretrained weights,
@@ -154,7 +154,7 @@ budgets. No unrestricted training or Small experiment is part of this release.
 
 Tests use original synthetic fixtures without external data/network/GPU requirements.
 Local gates: complete pytest/coverage, Ruff/format, wheel/sdist build, isolated wheel
-installation, complete CLI pipeline and ML invariants. Actual hosted CI is pending.
+installation, complete CLI pipeline and ML invariants. Actual hosted CI has passed for the published source.
 Source publication also requires resolving the historical operational-report audit
 finding. No final tag, PyPI upload, GitHub Release or publication is authorized here.
 See roadmap.md, release-notes-0.1.0.md, MODEL_CARD.md and SECURITY.md.

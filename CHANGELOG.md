@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — release candidate, unreleased
+## 0.1.0 — 2026-11-26
 
 - Independent deterministic byte-level BPE with explicit EOD, byte/Unicode round
   trips, strict versioned JSON, checksum validation and atomic serialization.
@@ -22,5 +22,5 @@
   complete generation samples, measured results and learning curves.
 - CPU-only CI configuration, regression tests and English technical documentation.
 
-Remote CI/publication and the final release tag are pending. No hosted release or
-PyPI publication is represented by this changelog entry.
+Source publication and GitHub Actions are verified. Release assets are wheel, sdist
+and SHA-256 checksums; corpora and trained weights are excluded. No PyPI publication.

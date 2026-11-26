@@ -24,17 +24,19 @@
   },
   "phase_7": "complete for bounded synthetic and natural-language protocol",
   "phase_8": "complete locally",
-  "hosted_ci": "not run; no publication attempted",
-  "phase_9": "release candidate preparation complete locally; remote gates pending",
+  "hosted_ci": "passed",
+  "phase_9": "history and package audit complete; release authorized subject to exact-revision CI",
   "known_software_release_blockers": [],
   "experimental_release_blockers": [],
   "environment": "remote Debian 13.7 x86_64 CPU; not local Ubuntu",
   "publication_review_findings": [
-    "Historical docs/session-report.md retains operational material in immutable earlier commits; review before public push."
+    "Historical technical environment/status documents reviewed and authorized for publication; historical char-rnn link is an unused dataset plan, not implementation attribution."
   ],
-  "remote_ci": "pending; local equivalents are not hosted execution",
+  "remote_ci": "passed for published revision; release revision must pass independently",
   "final_tag": "not created",
-  "publication_attempted": false,
+  "publication_attempted": true,
   "artifact_verification": "source hashes and repeated preparation verified; all natural and synthetic held-out metrics exactly reproduced from retained checkpoints; all 24 natural generations reproduced",
-  "wheel_verification": "fresh isolated environment, CPU-only locked dependencies; pip check and full CLI workflow passed"
+  "wheel_verification": "fresh isolated environment, CPU-only locked dependencies; pip check and full CLI workflow passed",
+  "hosted_ci_url": "https://github.com/puchkovs/LLM-Core/actions/runs/45831467730",
+  "hosted_ci_revision": "2d09e0def315468b377cb74e76e77a0f7e201d4b"
 }

@@ -6,10 +6,9 @@ PyTorch primitives and NumPy; no pretrained weights or complete GPT classes.
 
 ## Status
 
-**v0.1.0 release candidate; not publicly released.** Phases 0–8 are implemented and
-verified locally, including bounded natural-language experiments. Phase 9 release
-preparation is complete locally; actual remote CI, publication and final release
-approval remain pending. There is no passing hosted-CI badge or final release tag.
+**v0.1.0 experimental release.** Phases 0–8 are implemented and verified, including
+bounded natural-language experiments. Source publication and [hosted CI](https://github.com/puchkovs/LLM-Core/actions/runs/45831467730)
+are verified. Release artifacts contain software only; no corpus or trained weights.
 This is an experimental educational model, not a general-purpose assistant.
 
 ## Features
@@ -67,8 +66,9 @@ uv run --locked llm-core --help
 
 Distribution/CLI: `llm-core`; Python import: `llm_core`. uv.lock uses an explicit
 PyTorch CPU index. Plain pip does not honor uv's index settings. A verified wheel
-installation procedure is implemented in examples/verify_wheel.py. No PyPI release
-or GitHub publication is implied by the repository URL in package metadata.
+installation procedure is implemented in examples/verify_wheel.py. Download wheel
+and sdist from [GitHub Releases](https://github.com/puchkovs/LLM-Core/releases/tag/v0.1.0).
+The package is not published on PyPI.
 
 ## Quick start
 
@@ -236,8 +236,8 @@ weights-only loading is not a complete security sandbox.
 ## Roadmap and release
 
 [Roadmap](docs/roadmap.md) distinguishes implemented work, completed experiments,
-local verification and pending remote gates. Review [release notes](docs/release-notes-0.1.0.md)
-and [model card](MODEL_CARD.md). No final tag or hosted release exists.
+local and hosted verification. Review [release notes](docs/release-notes-0.1.0.md)
+and [model card](MODEL_CARD.md). Releases require history, license, package and CI checks.
 
 ## License
 

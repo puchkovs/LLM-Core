@@ -1,7 +1,7 @@
-# LLM Core v0.1.0 — release candidate notes
+# LLM Core v0.1.0 — experimental release
 
-This is a locally verified release candidate, **not a public release**. Package
-metadata is 0.1.0; no final tag, GitHub Release or PyPI upload has been created.
+An experimental educational CPU language-model implementation. Release assets are
+wheel, sdist and SHA-256 checksums. No corpus, trained weights or PyPI upload.
 
 ## Included
 
@@ -40,13 +40,12 @@ external LLM provider. Checkpoint/data/tokenizer formats remain version 1. Exact
 resume requires matching supported environment/configs and fixed total LR horizon.
 Only trusted checkpoints should be loaded. See SECURITY.md and MODEL_CARD.md.
 
-## Outstanding release gates
+## Verification and licensing
 
-- Review the separate publication audit of historical operational material.
-- Publish only under a separately authorized session preserving all history.
-- Observe actual successful remote CI for the final candidate commit.
-- Complete final artifact review before creating the v0.1.0 tag/public release.
+Full-history review found no blocking secret or copied-implementation evidence.
+Historical dataset planning links remain preserved without rewriting history.
+Source publication and hosted CI are verified; release requires successful CI for
+its exact revision. Local checks include 325 tests and isolated wheel installation.
 
-No hosted-CI success is inferred from local checks. This candidate does not bypass
-those gates. Detailed source/rights facts are in dataset.md; software MIT terms do
-not automatically license third-party text or trademarks.
+Software is MIT licensed. Source/rights facts are in dataset.md; software MIT terms
+do not automatically license third-party text or trademarks.

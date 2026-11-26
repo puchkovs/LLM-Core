@@ -1,14 +1,13 @@
 # Roadmap and release gates
 
-Current status: **v0.1.0 release candidate**. Implementation, bounded experiments
-and local verification are complete. Remote CI, publication and public release are
-pending. No final release tag exists; no authentication or publication was attempted
-in this session.
+Current status: **v0.1.0 experimental software release**. Implementation, bounded
+experiments, source publication and hosted CI are verified. Releases include
+software packages and checksums, without corpus or trained weights.
 
 | Phase | Scope | Actual status |
 | --- | --- | --- |
 | 0 | specification and CPU environment constraints | complete for remote development environment |
-| 1 | package/configuration/CLI and CI workflow | implemented; hosted CI pending |
+| 1 | package/configuration/CLI and CI workflow | implemented; hosted CI passed |
 | 2 | independent byte BPE | complete and tested |
 | 3 | reproducible data, train-only fitting, memmaps and batching | complete and tested |
 | 4 | decoder-only Transformer | complete; all three parameter counts verified |
@@ -16,7 +15,7 @@ in this session.
 | 6 | autoregressive inference and sampling | complete and tested |
 | 7 | evaluation, baseline, synthetic and natural experiments, CPU benchmarks | complete for the documented bounded protocol |
 | 8 | regression, coverage, package/install and full CLI verification | complete locally |
-| 9 | professional documentation and release engineering | candidate preparation complete locally; final release pending remote gates |
+| 9 | professional documentation and release engineering | documentation and release verification complete |
 
 ## Preserved baseline
 
@@ -51,25 +50,24 @@ model-info and fresh wheel installation with bounded synthetic workflow. No exte
 corpus/network training is required by tests/CI. Local success is not hosted success.
 
 Package version 0.1.0 is aligned across pyproject, lock and import metadata; this is
-candidate preparation, not a release claim. README, architecture, technical spec,
+experimental software release metadata. README, architecture, technical spec,
 model card, experiment/provenance docs, contribution/security guidance, changelog
 and release notes describe actual behavior. Runtime text/logs/weights remain out of
 source Git. No unnecessary core dependency was introduced; matplotlib is optional
 for regenerating figures only.
 
-## Remaining release gates
+## Release verification
 
-1. Review the separate full-history publication audit. A historical operational
-   session report remains in earlier commits; original history is not rewritten.
-   No secret-pattern match was found, but this is not an exhaustive security proof.
-2. In a separately authorized publication session, inspect the existing remote,
-   preserve its history, push normally and verify exact local/remote commit sets.
-3. Observe successful actual GitHub Actions execution for the candidate commit.
-4. Review final candidate artifacts/provenance, then authorize final tag/release.
+The full preserved history was reviewed, including deleted operational documents
+and historical dataset plans. Technical environment/status material was approved
+for publication. No blocking secret or copied-implementation evidence was found;
+pattern scanning does not prove exhaustive security or code originality.
 
-No final tag before all mandatory gates. Do not publish to PyPI or create a hosted
-release implicitly. Ubuntu restoration and future push commands accompany the
-candidate delivery outside public project documentation; they were not executed.
+[Hosted CI](https://github.com/puchkovs/LLM-Core/actions/runs/45831467730) passed for
+the original published revision. Each release revision must pass hosted CI again,
+plus local checks, package inspection and isolated installation. Release assets
+exclude private delivery materials, corpora, checkpoints and logs. PyPI publication
+and larger training runs require separate authorization.
 
 ## Continuation rules
 

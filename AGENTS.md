@@ -15,9 +15,8 @@
 - Read docs/roadmap.md and docs/architecture.md before continuing. Update state after
   verified phases; report blockers honestly. GitHub publication and CI success require
   remote verification, not a local workflow file.
-- Current authorization: finish Phase 7 natural-text experiments, repeat Phase 8
-  and prepare Phase 9/v0.1.0 release candidate. No publication, authentication, final
-  release tag, Small training or unrestricted runs. Remote CI remains mandatory.
+- Current authorization: audit and publish v0.1.0 after verified local, package
+  and hosted CI gates. No PyPI publication, Small training or unrestricted runs.
 - Preserve Git history; never rewrite old commits for branding changes.
 - Keep private operational reports and machine details outside the public repository.
 - Data artifacts must validate checksums, split/document boundaries and vocabulary.
@@ -46,15 +45,13 @@
 - Keep model-only timings separate from end-to-end throughput; RSS includes the
   full process and can retain an inherited floor. Do not call FP32 byte estimates
   measured memory. Record unmeasured experiment fields as null.
-- Phase 8 includes public CLI and separately installed-wheel pipelines. Hosted CI
-  remains unverified; Phase 9 preparation is authorized, publication is not.
-
-- Current candidate version is 0.1.0, not a public release. Phase 9 documentation
-  preparation is complete locally; remote CI/publication/final-tag gates remain.
+- Phase 8 includes public CLI and separately installed-wheel pipelines.
+  Source publication and hosted CI are verified. Version 0.1.0 is experimental;
+  release assets contain software and checksums, without corpus or model weights.
 - Natural experiments use the exact Alice corpus in docs/dataset.md. Preserve both
   raw/normalized hashes, author/source credit and the original attached PG license.
   Do not infer text permissions from the mirror's software license.
-- All 18 input commits remain immutable. A historical operational session report
+- All 22 pre-release commits remain immutable. A historical operational session report
   is a publication-audit finding, retained rather than silently rewriting history.
   Keep the detailed audit/Ubuntu delivery instructions outside public source Git.
 - Record every generation, including incoherent output/UTF-8 replacements. Equal

@@ -3,7 +3,7 @@
 ## Description and status
 
 LLM Core v0.1.0 is a compact experimental and educational decoder-only language
-model. This delivery is a release candidate, not a public release. It is not a
+model. Version 0.1.0 is a software release without trained weights. It is not a
 general-purpose assistant. Independently implemented from PyTorch primitives;
 trained from random weights without external pretrained models.
 
@@ -91,5 +91,5 @@ the software's MIT notice; this does not claim exclusive ownership or relicense
 underlying public-domain literary text/PG branding. Retain corpus provenance and
 source conditions when redistributing the separate artifacts. No PG endorsement.
 Runtime text/checkpoints are outside source Git; full licenses accompany the
-eligible corpus artifact. Publication, remote CI and the final release tag remain
-pending independently of local verification.
+eligible corpus artifact. Source publication and hosted CI are verified; release
+assets contain only wheel, sdist and checksums, without corpus or model weights.
