@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "training": {
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "batch_size": 16,
+    "max_steps": 120,
+    "gradient_clip": 1.0,
+    "validation_interval": 40,
+    "checkpoint_interval": 40,
+    "seed": 42,
+    "cpu_threads": 2,
+    "schedule": "constant",
+    "warmup_steps": 0,
+    "min_lr_ratio": 0.1,
+    "validation_max_windows": 0,
+    "dataset_dir": "data/prepared",
+    "output_dir": "runs/micro"
+  }
+}

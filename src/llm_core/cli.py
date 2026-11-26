@@ -3,11 +3,11 @@
 import argparse
 import json
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from llm_core import __version__
-from llm_core.config import ModelConfig
+from llm_core.config import ModelConfig, TrainingConfig
 from llm_core.tokenizer import ByteBPETokenizer
 
 
@@ -63,6 +63,16 @@ def main(argv: list[str] | None = None) -> int:
         "model-info", help="instantiate model and report actual parameter count"
     )
     info.add_argument("--config", required=True)
+    train_cmd = commands.add_parser("train", help="bounded CPU FP32 training and checkpoint resume")
+    train_cmd.add_argument("--config", required=True, help="model configuration JSON")
+    train_cmd.add_argument("--training-config", help="training configuration JSON")
+    train_cmd.add_argument("--dataset", help="prepared data directory")
+    train_cmd.add_argument("--output", help="run directory")
+    train_cmd.add_argument("--steps", type=int, help="total schedule horizon, unchanged on resume")
+    train_cmd.add_argument(
+        "--stop-after", type=int, help="stop at this global step, preserving horizon"
+    )
+    train_cmd.add_argument("--resume", help="trusted checkpoint path")
     prepare = commands.add_parser(
         "prepare-data", help="split UTF-8 sources and prepare token memmaps"
     )
@@ -120,6 +130,32 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
+        if args.command == "train":
+            from llm_core.train import controlled_signals, create_trainer
+
+            model_config = ModelConfig.load(args.config)
+            training = (
+                TrainingConfig.load(args.training_config)
+                if args.training_config
+                else TrainingConfig(batch_size=model_config.batch_size)
+            )
+            overrides = {
+                field: value
+                for field, value in (
+                    ("dataset_dir", args.dataset),
+                    ("output_dir", args.output),
+                    ("max_steps", args.steps),
+                )
+                if value is not None
+            }
+            training = replace(training, **overrides)
+            trainer = create_trainer(model_config, training)
+            if args.resume:
+                trainer.resume(args.resume)
+            with controlled_signals() as stop_requested:
+                result = trainer.run(until_step=args.stop_after, stop_requested=stop_requested)
+            print(json.dumps(result, indent=2, allow_nan=False))
+            return 0
         if args.command == "prepare-data":
             from llm_core.data import PreparationConfig, prepare_data
 

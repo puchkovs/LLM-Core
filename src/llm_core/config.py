@@ -80,3 +80,74 @@ class ModelConfig:
             raise ValueError(f"model must contain exactly: {', '.join(sorted(required))}")
         return cls(**model)
 
+
+@dataclass(frozen=True)
+class TrainingConfig:
+    learning_rate: float = 3e-4
+    weight_decay: float = 0.01
+    batch_size: int = 16
+    max_steps: int = 1000
+    gradient_clip: float = 1.0
+    validation_interval: int = 100
+    checkpoint_interval: int = 100
+    seed: int = 42
+    cpu_threads: int = 4
+    schedule: str = "constant"
+    warmup_steps: int = 0
+    min_lr_ratio: float = 0.1
+    validation_max_windows: int = 0
+    dataset_dir: str = "data/prepared"
+    output_dir: str = "runs/micro"
+
+    def __post_init__(self) -> None:
+        for name in (
+            "batch_size",
+            "max_steps",
+            "validation_interval",
+            "checkpoint_interval",
+            "cpu_threads",
+        ):
+            if type(getattr(self, name)) is not int or getattr(self, name) < 1:
+                raise ValueError(f"{name} must be a positive integer")
+        for name in ("warmup_steps", "validation_max_windows", "seed"):
+            if type(getattr(self, name)) is not int or getattr(self, name) < 0:
+                raise ValueError(f"{name} must be a nonnegative integer")
+        if self.seed >= 2**63:
+            raise ValueError("seed must be less than 2**63")
+        if self.warmup_steps >= self.max_steps:
+            raise ValueError("warmup_steps must be less than max_steps")
+        for name in ("learning_rate", "weight_decay", "gradient_clip", "min_lr_ratio"):
+            value = getattr(self, name)
+            if type(value) not in (int, float) or not math.isfinite(value):
+                raise ValueError(f"{name} must be a finite number")
+        if self.learning_rate <= 0 or self.gradient_clip <= 0 or self.weight_decay < 0:
+            raise ValueError("learning_rate/gradient_clip must be positive and weight_decay >= 0")
+        if not 0 <= self.min_lr_ratio <= 1:
+            raise ValueError("min_lr_ratio must be in [0, 1]")
+        if self.schedule not in ("constant", "cosine"):
+            raise ValueError("schedule must be constant or cosine")
+        for name in ("dataset_dir", "output_dir"):
+            if not isinstance(getattr(self, name), str) or not getattr(self, name).strip():
+                raise ValueError(f"{name} must be a nonempty path string")
+
+    def save(self, path: str | Path) -> None:
+        Path(path).write_text(
+            json.dumps({"format_version": 1, "training": asdict(self)}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    @classmethod
+    def load(cls, path: str | Path) -> "TrainingConfig":
+        try:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+            if (
+                not isinstance(data, dict)
+                or set(data) != {"format_version", "training"}
+                or type(data["format_version"]) is not int
+                or data["format_version"] != 1
+                or not isinstance(data["training"], dict)
+            ):
+                raise ValueError("invalid training configuration schema/version")
+            return cls(**data["training"])
+        except (TypeError, json.JSONDecodeError, UnicodeError) as exc:
+            raise ValueError(f"invalid training configuration: {exc}") from exc
