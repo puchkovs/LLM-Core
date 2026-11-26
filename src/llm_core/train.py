@@ -122,37 +122,15 @@ class LearningRateSchedule:
 def validate(model: LLMCore, windows: TokenWindows, max_windows: int = 0) -> dict:
     if windows.split.name != "validation":
         raise ValueError("training checkpoint selection requires the validation split")
-    if type(max_windows) is not int or max_windows < 0:
-        raise ValueError("max_windows must be a nonnegative integer")
-    previous_mode = model.training
-    total_loss, count, evaluated_windows = 0.0, 0, 0
-    try:
-        model.eval()
-        with torch.inference_mode():
-            for x, y in windows.evaluation_windows():
-                if max_windows and evaluated_windows >= max_windows:
-                    break
-                _, loss = model(x.unsqueeze(0), y.unsqueeze(0))
-                if not torch.isfinite(loss):
-                    raise ValueError("non-finite validation loss")
-                total_loss += loss.item() * y.numel()
-                count += y.numel()
-                evaluated_windows += 1
-        if not count:
-            raise ValueError("no validation target tokens were evaluated")
-        mean = total_loss / count
-        try:
-            perplexity = math.exp(mean)
-        except OverflowError as exc:
-            raise ValueError("validation perplexity overflow") from exc
-        return {
-            "validation_loss": mean,
-            "validation_perplexity": perplexity,
-            "validation_tokens": count,
-            "validation_windows": evaluated_windows,
-        }
-    finally:
-        model.train(previous_mode)
+    from llm_core.evaluate import evaluate_model
+
+    metrics = evaluate_model(model, windows, max_windows)
+    return {
+        "validation_loss": metrics["loss"],
+        "validation_perplexity": metrics["perplexity"],
+        "validation_tokens": metrics["evaluated_tokens"],
+        "validation_windows": metrics["evaluated_windows"],
+    }
 
 
 def _validate_optimizer(optimizer: torch.optim.AdamW, step: int) -> None:

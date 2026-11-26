@@ -85,6 +85,41 @@ def main(argv: list[str] | None = None) -> int:
     gen.add_argument("--seed", type=int, default=42)
     gen.add_argument("--errors", choices=("strict", "replace", "ignore"), default="replace")
     gen.add_argument("--json", action="store_true", help="include generated IDs and EOD status")
+    evaluation = commands.add_parser(
+        "evaluate", help="fixed token-weighted evaluation and train-only bigram"
+    )
+    source = evaluation.add_mutually_exclusive_group(required=True)
+    source.add_argument("--checkpoint", help="trusted trained checkpoint")
+    source.add_argument("--baseline-only", action="store_true")
+    evaluation.add_argument("--dataset", required=True)
+    evaluation.add_argument("--evaluation-config", help="versioned evaluation configuration JSON")
+    evaluation.add_argument("--split", choices=("train", "validation", "test"))
+    evaluation.add_argument("--max-windows", type=int)
+    evaluation.add_argument("--threads", type=int)
+    evaluation.add_argument("--smoothing", type=float)
+    evaluation.add_argument(
+        "--context-length", type=int, default=64, help="baseline-only window size"
+    )
+    evaluation.add_argument("--no-bigram", action="store_true", help="skip baseline comparison")
+    evaluation.add_argument("--json", action="store_true")
+    evaluation.add_argument(
+        "--output", help="new result JSON file, never overwrites existing files"
+    )
+    bench = commands.add_parser(
+        "benchmark", help="bounded CPU model-only initialization/step/inference timing"
+    )
+    source = bench.add_mutually_exclusive_group(required=True)
+    source.add_argument("--config", help="model configuration")
+    source.add_argument("--checkpoint", help="trusted checkpoint; config read from metadata")
+    bench.add_argument("--warmup", type=int, default=2)
+    bench.add_argument("--iterations", type=int, default=5)
+    bench.add_argument("--generation-tokens", type=int, default=16)
+    bench.add_argument("--batch-size", type=int)
+    bench.add_argument("--sequence-length", type=int)
+    bench.add_argument("--threads", type=int, default=2)
+    bench.add_argument("--seed", type=int, default=42)
+    bench.add_argument("--json", action="store_true")
+    bench.add_argument("--output", help="new result JSON file")
     prepare = commands.add_parser(
         "prepare-data", help="split UTF-8 sources and prepare token memmaps"
     )
@@ -142,6 +177,97 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
+        if args.command == "evaluate":
+            from llm_core.benchmark import write_result
+            from llm_core.data import TokenWindows, load_prepared
+            from llm_core.evaluate import (
+                BigramBaseline,
+                EvaluationConfig,
+                dataset_provenance,
+                evaluate_checkpoint,
+            )
+
+            config = (
+                EvaluationConfig.load(args.evaluation_config)
+                if args.evaluation_config
+                else EvaluationConfig()
+            )
+            overrides = {
+                k: v
+                for k, v in (
+                    ("split", args.split),
+                    ("max_windows", args.max_windows),
+                    ("cpu_threads", args.threads),
+                    ("smoothing", args.smoothing),
+                )
+                if v is not None
+            }
+            config = replace(config, **overrides)
+            if args.baseline_only:
+                if args.no_bigram:
+                    raise ValueError("baseline-only cannot be combined with no-bigram")
+                dataset = load_prepared(args.dataset)
+                windows = TokenWindows(dataset.splits[config.split], args.context_length)
+                baseline = BigramBaseline(dataset.tokenizer.vocab_size, config.smoothing).fit(
+                    dataset.splits["train"]
+                )
+                result = {
+                    "format_version": 1,
+                    "configuration": asdict(config),
+                    **dataset_provenance(dataset),
+                    "context_length": args.context_length,
+                    "bigram": baseline.evaluate(windows, config.max_windows),
+                }
+            else:
+                result = evaluate_checkpoint(
+                    args.checkpoint, args.dataset, config, not args.no_bigram
+                )
+            if args.output:
+                write_result(result, args.output)
+            if args.json:
+                print(json.dumps(result, indent=2, allow_nan=False))
+            else:
+                for name in ("transformer", "bigram"):
+                    if name in result:
+                        metrics = result[name]
+                        print(
+                            f"{config.split} {name}: loss={metrics['loss']:.6f} "
+                            f"perplexity={metrics['perplexity']:.6f} "
+                            f"targets={metrics['evaluated_tokens']}"
+                        )
+            return 0
+        if args.command == "benchmark":
+            from llm_core.benchmark import BenchmarkConfig, benchmark, write_result
+            from llm_core.checkpoint import read_checkpoint
+
+            model_config = (
+                ModelConfig.load(args.config)
+                if args.config
+                else ModelConfig(**read_checkpoint(args.checkpoint)["model_config"])
+            )
+            config = BenchmarkConfig(
+                warmup=args.warmup,
+                iterations=args.iterations,
+                batch_size=args.batch_size,
+                sequence_length=args.sequence_length,
+                generation_tokens=args.generation_tokens,
+                cpu_threads=args.threads,
+                seed=args.seed,
+            )
+            result = benchmark(model_config, config, args.checkpoint)
+            if args.output:
+                write_result(result, args.output)
+            if args.json:
+                print(json.dumps(result, indent=2, allow_nan=False))
+            else:
+                print(
+                    f"CPU: {result['parameter_count']} parameters; "
+                    f"forward={result['forward']['mean_seconds'] * 1000:.3f} ms; "
+                    f"train={result['training_tokens_per_second']:.1f} tokens/s; "
+                    f"generate={result['inference_tokens_per_second']:.1f} tokens/s; "
+                    f"peak_process_rss={result['peak_process_rss_kib']} KiB"
+                )
+            return 0
         if args.command == "generate":
             from llm_core.checkpoint import load_model
             from llm_core.generate import GenerationConfig, generate

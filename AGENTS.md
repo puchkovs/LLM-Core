@@ -15,8 +15,8 @@
 - Read docs/roadmap.md and docs/architecture.md before continuing. Update state after
   verified phases; report blockers honestly. GitHub publication and CI success require
   remote verification, not a local workflow file.
-- Current authorization: restore/rebrand and phases 5–6. Stop before Phase 7 or any
-  long-running training. Do not train Small. Later instructions can explicitly authorize subsequent phases.
+- Current authorization: phases 7–8, bounded CPU experiments and quality assurance.
+  Do not publish/push, start Phase 9, train Small or run unrestricted training.
 - Preserve Git history; never rewrite old commits for branding changes.
 - Keep private operational reports and machine details outside the public repository.
 - Data artifacts must validate checksums, split/document boundaries and vocabulary.
