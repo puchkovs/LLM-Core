@@ -1,0 +1,80 @@
+{
+  "purpose": "functional synthetic smoke verification, not a quality benchmark",
+  "git_commit": "6316297134ddb46ab8eeb48741fafd1c2444956f",
+  "synthetic_source_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+  "dataset_identity": "e0cc2e770ddaffb8c3ccf16035498605bba6c1330844403456231e3d21dc5be0",
+  "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+  "model": {
+    "vocab_size": 512,
+    "context_length": 64,
+    "embedding_dim": 64,
+    "num_layers": 2,
+    "num_heads": 4,
+    "mlp_expansion": 4,
+    "batch_size": 16,
+    "dropout": 0.0,
+    "device": "cpu",
+    "precision": "float32"
+  },
+  "training": {
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "batch_size": 16,
+    "max_steps": 120,
+    "gradient_clip": 1.0,
+    "validation_interval": 40,
+    "checkpoint_interval": 40,
+    "seed": 42,
+    "cpu_threads": 2,
+    "schedule": "constant",
+    "warmup_steps": 0,
+    "min_lr_ratio": 0.1,
+    "validation_max_windows": 0
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "cpu_threads": 2,
+    "deterministic": true
+  },
+  "hardware_scope": "remote Linux container, not local Ubuntu",
+  "single_batch_overfit": {
+    "steps": 80,
+    "model": {
+      "vocab_size": 512,
+      "context_length": 8,
+      "embedding_dim": 16,
+      "num_layers": 1,
+      "num_heads": 2,
+      "mlp_expansion": 4,
+      "batch_size": 2,
+      "dropout": 0.0,
+      "device": "cpu",
+      "precision": "float32"
+    },
+    "initial_loss": 6.257220268249512,
+    "final_loss": 0.0008574282401241362
+  },
+  "initial_fixed_batch_loss": 6.257884502410889,
+  "final_fixed_batch_loss": 4.2179484367370605,
+  "initial_validation": {
+    "validation_loss": 6.261736896120269,
+    "validation_perplexity": 524.128506737835,
+    "validation_tokens": 290,
+    "validation_windows": 5
+  },
+  "final_validation": {
+    "validation_loss": 4.182620324759648,
+    "validation_perplexity": 65.53735757805731,
+    "validation_tokens": 290,
+    "validation_windows": 5
+  },
+  "training_steps": 120,
+  "processed_tokens": 122880,
+  "elapsed_seconds": 2.5721418890007044,
+  "training_tokens_per_second": 47773.41426049391,
+  "throughput_definition": "training target tokens / wall time including validation and I/O",
+  "peak_process_rss_kib": 342284,
+  "latest_checkpoint_bytes": 1706713
+}
