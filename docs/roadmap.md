@@ -7,8 +7,8 @@ Current authorization: rebranding and phases 3–4. Do not begin Phase 5.
 | 0 | environment, specification, budgets | remote audit verified; local Ubuntu unverified |
 | 1 | CPU packaging, configs, CLI, CI | local foundation verified; hosted publication blocked |
 | 2 | independent byte-level BPE | restored, 119 tests pass before rebranding |
-| 3 | reproducible data preparation and batching | next implementation task |
-| 4 | decoder-only Transformer | pending |
+| 3 | reproducible data preparation and batching | implemented; 161 tests including previous 119 pass |
+| 4 | decoder-only Transformer | next implementation task |
 | 5 | optimization, training, checkpoint/resume | not started; outside current scope |
 | 6 | autoregressive generation | not started |
 | 7 | baseline, evaluation, experiments, benchmarks | not started |

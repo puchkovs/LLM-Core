@@ -61,6 +61,31 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     info = commands.add_parser("model-info", help="validate config and show analytical counts")
     info.add_argument("--config", required=True)
+    prepare = commands.add_parser(
+        "prepare-data", help="split UTF-8 sources and prepare token memmaps"
+    )
+    prepare.add_argument(
+        "--input",
+        action="append",
+        required=True,
+        help="one document per UTF-8 file; repeat for separate documents",
+    )
+    prepare.add_argument("--output", required=True, help="new, nonexistent output directory")
+    prepare.add_argument("--vocab-size", type=int, default=512)
+    prepare.add_argument("--train-fraction", type=float, default=0.9)
+    prepare.add_argument("--validation-fraction", type=float, default=0.05)
+    prepare.add_argument(
+        "--split-mode", choices=("auto", "documents", "characters"), default="auto"
+    )
+    prepare.add_argument(
+        "--context-length",
+        type=int,
+        default=1,
+        help="require a usable window in each split at this length",
+    )
+    prepare.add_argument(
+        "--seed", type=int, default=42, help="record seed for later batch sampling"
+    )
     tokenizer = commands.add_parser("tokenizer", help="train and use an independent byte BPE")
     actions = tokenizer.add_subparsers(dest="action", required=True)
     train = actions.add_parser("train", help="fit on explicit training documents only")
@@ -93,6 +118,31 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
+        if args.command == "prepare-data":
+            from veyralm.data import PreparationConfig, prepare_data
+
+            config = PreparationConfig(
+                vocab_size=args.vocab_size,
+                train_fraction=args.train_fraction,
+                validation_fraction=args.validation_fraction,
+                split_mode=args.split_mode,
+                context_length=args.context_length,
+                seed=args.seed,
+            )
+            prepared = prepare_data(args.input, args.output, config)
+            print(
+                json.dumps(
+                    {
+                        "identity": prepared.identity,
+                        "vocab_size": prepared.tokenizer.vocab_size,
+                        "token_counts": {k: len(v.tokens) for k, v in prepared.splits.items()},
+                        "duplicates": prepared.metadata["duplicates"],
+                        "output": str(args.output),
+                    },
+                    indent=2,
+                )
+            )
+            return 0
         if args.command == "tokenizer":
             _tokenizer_command(args)
             return 0

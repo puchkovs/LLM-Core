@@ -42,7 +42,7 @@ uv run --locked python examples/tokenizer_roundtrip.py
 
 Repeat `--input` in `tokenizer train` for separate training documents. The CLI
 does not split a corpus: callers must supply **training data only**. Dataset
-preparation is Phase 3 and is not implemented yet. Inputs are not normalized;
+  preparation is available through `prepare-data`. Inputs are not normalized;
 CRLF, NUL and Unicode are preserved. Requested vocabulary is an upper bound and
 the actual vocabulary is reported. A 512-token vocabulary has 256 byte tokens,
 255 learned merges and one EOD token, if enough pairs exist.
@@ -63,7 +63,7 @@ they do not estimate language model throughput or accuracy.
 
 ## Current limits
 
-The Transformer, dataset pipeline, model training, checkpoints, generation,
+The Transformer, model training, checkpoints, generation,
 evaluation and model benchmarks are not implemented. No model quality or
 model performance results are claimed. The BPE implementation rescans its input
 for each merge and is intended as a correctness baseline on bounded corpora.

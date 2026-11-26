@@ -35,11 +35,19 @@ index selection; use uv to avoid inadvertently installing a GPU build.
   O(N+V) storage for M merges and N initial bytes. It is a correctness baseline,
   not a claim of efficient large-corpus training.
 
-## Future boundaries (not implemented)
+## Dataset pipeline (implemented)
+
+`data.py` owns deterministic source spans, train-only BPE fitting, versioned data
+manifests, little-endian uint16 files and read-only NumPy memmaps. Document-safe
+windows and a dedicated CPU torch.Generator expose validated restorable batch state.
+Fixed evaluation windows cover targets once, including short tails. See
+[data-pipeline.md](data-pipeline.md) for complete split, identity and resume contracts.
+
+## Module boundaries
 
 | Module | Responsibility |
 | --- | --- |
-| data.py | checksummed source, splits, train-only fit, token memmaps, windows, batches |
+| data.py | implemented: checksummed source, splits, train-only fit, token memmaps, windows, batches |
 | model.py | embeddings, causal SDPA, Pre-LN blocks, MLP, tied output head; no filesystem |
 | train.py | optimizer, controlled random state, validation, metrics |
 | checkpoint.py | atomic versioned state, safe restoration and compatibility checks |
