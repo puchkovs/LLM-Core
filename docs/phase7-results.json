@@ -1,0 +1,761 @@
+{
+  "format_version": 1,
+  "git_commit": "8e64e49143ea124f4f32b2413126dd4d242f8626",
+  "working_tree_clean": true,
+  "environment": {
+    "python": "3.12.14",
+    "pytorch": "2.15.0+cpu",
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 9,
+    "cpu_threads": 2,
+    "cuda_build": null,
+    "mkl_available": true,
+    "scope": "current execution process; not a user-machine claim"
+  },
+  "dataset": {
+    "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+    "source_sha256": [
+      "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+    ],
+    "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+    "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+    "vocab_size": 512,
+    "random_seed": 42,
+    "corpus_kind": "original synthetic text",
+    "natural_corpus_status": "pending license/source verification"
+  },
+  "experiments": [
+    {
+      "format_version": 1,
+      "experiment_id": "EXP-001",
+      "git_commit": "8e64e49143ea124f4f32b2413126dd4d242f8626",
+      "working_tree_clean": true,
+      "python_version": "3.12.14",
+      "pytorch_version": "2.15.0+cpu",
+      "cpu_threads": 2,
+      "model_config": null,
+      "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+      "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+      "random_seed": 42,
+      "parameter_count": null,
+      "training_steps": 0,
+      "processed_tokens": 4816,
+      "training_duration_seconds": null,
+      "training_loss": null,
+      "validation_loss": 4.645424670530234,
+      "test_loss": 4.818082622323572,
+      "perplexity": 104.10756781512676,
+      "checkpoint_size_bytes": null,
+      "peak_process_rss_kib": null,
+      "training_tokens_per_second": null,
+      "inference_tokens_per_second": null,
+      "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+      "source_sha256": [
+        "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+      ],
+      "vocab_size": 512,
+      "corpus_kind": "original synthetic text",
+      "natural_corpus_status": "pending license/source verification",
+      "baseline": "add-alpha sparse bigram",
+      "smoothing": 1.0,
+      "baseline_fit_seconds": 0.0008401649993174942,
+      "transition_types": 1605,
+      "test_perplexity": 123.72763060527377
+    },
+    {
+      "format_version": 1,
+      "experiment_id": "EXP-002",
+      "git_commit": "8e64e49143ea124f4f32b2413126dd4d242f8626",
+      "working_tree_clean": true,
+      "python_version": "3.12.14",
+      "pytorch_version": "2.15.0+cpu",
+      "cpu_threads": 2,
+      "model_config": {
+        "vocab_size": 512,
+        "context_length": 64,
+        "embedding_dim": 64,
+        "num_layers": 2,
+        "num_heads": 4,
+        "mlp_expansion": 4,
+        "batch_size": 16,
+        "dropout": 0.0,
+        "device": "cpu",
+        "precision": "float32"
+      },
+      "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+      "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+      "random_seed": 42,
+      "parameter_count": 136960,
+      "training_steps": 100,
+      "processed_tokens": 102400,
+      "training_duration_seconds": 2.3763221059998614,
+      "training_loss": 0.009134763851761818,
+      "validation_loss": null,
+      "test_loss": null,
+      "perplexity": null,
+      "checkpoint_size_bytes": null,
+      "peak_process_rss_kib": 341472,
+      "training_tokens_per_second": 43091.80129303817,
+      "inference_tokens_per_second": null,
+      "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+      "source_sha256": [
+        "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+      ],
+      "vocab_size": 512,
+      "corpus_kind": "original synthetic text",
+      "natural_corpus_status": "pending license/source verification",
+      "initial_training_loss": 6.25446081161499
+    },
+    {
+      "format_version": 1,
+      "experiment_id": "EXP-003",
+      "git_commit": "8e64e49143ea124f4f32b2413126dd4d242f8626",
+      "working_tree_clean": true,
+      "python_version": "3.12.14",
+      "pytorch_version": "2.15.0+cpu",
+      "cpu_threads": 2,
+      "model_config": {
+        "vocab_size": 512,
+        "context_length": 64,
+        "embedding_dim": 64,
+        "num_layers": 2,
+        "num_heads": 4,
+        "mlp_expansion": 4,
+        "batch_size": 16,
+        "dropout": 0.0,
+        "device": "cpu",
+        "precision": "float32"
+      },
+      "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+      "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+      "random_seed": 42,
+      "parameter_count": 136960,
+      "training_steps": 120,
+      "processed_tokens": 122880,
+      "training_duration_seconds": 2.745891133999976,
+      "training_loss": 4.233098030090332,
+      "validation_loss": 4.182620324759648,
+      "test_loss": 4.24270395452326,
+      "perplexity": 69.59578147577848,
+      "checkpoint_size_bytes": 1706713,
+      "peak_process_rss_kib": 342116,
+      "training_tokens_per_second": 44750.49956587284,
+      "inference_tokens_per_second": 2137.119549262696,
+      "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+      "source_sha256": [
+        "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+      ],
+      "vocab_size": 512,
+      "corpus_kind": "original synthetic text",
+      "natural_corpus_status": "pending license/source verification",
+      "training_config": {
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "batch_size": 16,
+        "max_steps": 120,
+        "gradient_clip": 1.0,
+        "validation_interval": 40,
+        "checkpoint_interval": 40,
+        "seed": 42,
+        "cpu_threads": 2,
+        "schedule": "constant",
+        "warmup_steps": 0,
+        "min_lr_ratio": 0.1,
+        "validation_max_windows": 0
+      },
+      "selected_checkpoint_step": 120,
+      "initial_fixed_batch_loss": 6.257884502410889,
+      "final_fixed_batch_loss": 4.2179484367370605,
+      "status": "synthetic complete; natural-corpus run pending"
+    },
+    {
+      "format_version": 1,
+      "experiment_id": "EXP-004",
+      "git_commit": "8e64e49143ea124f4f32b2413126dd4d242f8626",
+      "working_tree_clean": true,
+      "python_version": "3.12.14",
+      "pytorch_version": "2.15.0+cpu",
+      "cpu_threads": 2,
+      "model_config": {
+        "vocab_size": 512,
+        "context_length": 128,
+        "embedding_dim": 128,
+        "num_layers": 4,
+        "num_heads": 4,
+        "mlp_expansion": 4,
+        "batch_size": 8,
+        "dropout": 0.0,
+        "device": "cpu",
+        "precision": "float32"
+      },
+      "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+      "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+      "random_seed": 42,
+      "parameter_count": 875264,
+      "training_steps": 60,
+      "processed_tokens": 61440,
+      "training_duration_seconds": 4.799372890999621,
+      "training_loss": 3.971559762954712,
+      "validation_loss": 3.9096708741681327,
+      "test_loss": 3.9899983648820356,
+      "perplexity": 54.05480097727819,
+      "checkpoint_size_bytes": 10603033,
+      "peak_process_rss_kib": 390336,
+      "training_tokens_per_second": 12801.67250917717,
+      "inference_tokens_per_second": 940.6857646245224,
+      "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+      "source_sha256": [
+        "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+      ],
+      "vocab_size": 512,
+      "corpus_kind": "original synthetic text",
+      "natural_corpus_status": "pending license/source verification",
+      "training_config": {
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "batch_size": 8,
+        "max_steps": 60,
+        "gradient_clip": 1.0,
+        "validation_interval": 20,
+        "checkpoint_interval": 20,
+        "seed": 42,
+        "cpu_threads": 2,
+        "schedule": "constant",
+        "warmup_steps": 0,
+        "min_lr_ratio": 0.1,
+        "validation_max_windows": 0
+      },
+      "selected_checkpoint_step": 60,
+      "initial_fixed_batch_loss": 6.249180316925049,
+      "final_fixed_batch_loss": 3.9248361587524414,
+      "status": "synthetic complete; natural-corpus run pending"
+    },
+    {
+      "format_version": 1,
+      "experiment_id": "EXP-005",
+      "git_commit": "8e64e49143ea124f4f32b2413126dd4d242f8626",
+      "working_tree_clean": true,
+      "python_version": "3.12.14",
+      "pytorch_version": "2.15.0+cpu",
+      "cpu_threads": 2,
+      "model_config": null,
+      "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+      "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+      "random_seed": 42,
+      "parameter_count": null,
+      "training_steps": null,
+      "processed_tokens": null,
+      "training_duration_seconds": null,
+      "training_loss": null,
+      "validation_loss": null,
+      "test_loss": null,
+      "perplexity": null,
+      "checkpoint_size_bytes": null,
+      "peak_process_rss_kib": null,
+      "training_tokens_per_second": null,
+      "inference_tokens_per_second": null,
+      "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+      "source_sha256": [
+        "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+      ],
+      "vocab_size": 512,
+      "corpus_kind": "original synthetic text",
+      "natural_corpus_status": "pending license/source verification",
+      "benchmarks": {
+        "micro": {
+          "format_version": 1,
+          "configuration": {
+            "warmup": 1,
+            "iterations": 3,
+            "batch_size": null,
+            "sequence_length": null,
+            "generation_tokens": 16,
+            "cpu_threads": 2,
+            "seed": 42
+          },
+          "model_config": {
+            "vocab_size": 512,
+            "context_length": 64,
+            "embedding_dim": 64,
+            "num_layers": 2,
+            "num_heads": 4,
+            "mlp_expansion": 4,
+            "batch_size": 16,
+            "dropout": 0.0,
+            "device": "cpu",
+            "precision": "float32"
+          },
+          "environment": {
+            "python": "3.12.14",
+            "pytorch": "2.15.0+cpu",
+            "platform": "Linux",
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "logical_cpus": 9,
+            "cpu_threads": 2,
+            "cuda_build": null,
+            "mkl_available": true,
+            "scope": "current execution process; not a user-machine claim"
+          },
+          "parameter_count": 136960,
+          "batch_size": 16,
+          "sequence_length": 64,
+          "initialization": {
+            "seconds": [
+              0.0019227360007789684,
+              0.002004417000534886,
+              0.0018250029997943784
+            ],
+            "mean_seconds": 0.0019173853337027442,
+            "median_seconds": 0.0019227360007789684
+          },
+          "forward": {
+            "seconds": [
+              0.006685649000246485,
+              0.004597238999849651,
+              0.005292419999932463
+            ],
+            "mean_seconds": 0.0055251026666762,
+            "median_seconds": 0.005292419999932463
+          },
+          "training_step": {
+            "seconds": [
+              0.03321023300031811,
+              0.032456583999191935,
+              0.03274377700017794
+            ],
+            "mean_seconds": 0.03280353133322933,
+            "median_seconds": 0.03274377700017794
+          },
+          "autoregressive_generation": {
+            "seconds": [
+              0.007632470000316971,
+              0.007582706999528455,
+              0.007244961000651529
+            ],
+            "mean_seconds": 0.007486712666832318,
+            "median_seconds": 0.007582706999528455
+          },
+          "training_tokens_per_second": 31216.15138315027,
+          "inference_tokens_per_second": 2137.119549262696,
+          "peak_process_rss_kib": 390336,
+          "checkpoint_size_bytes": 1706713,
+          "estimated_fp32_weight_bytes": 547840,
+          "method": {
+            "timed_setup": "excluded except initialization measurement",
+            "training": "independent in-memory copy; checkpoint file unchanged",
+            "generation": "model-only greedy fixed token count; no tokenizer or EOD stop",
+            "memory": "whole-process RSS high-water mark including setup and torch"
+          }
+        },
+        "tiny": {
+          "format_version": 1,
+          "configuration": {
+            "warmup": 1,
+            "iterations": 3,
+            "batch_size": null,
+            "sequence_length": null,
+            "generation_tokens": 16,
+            "cpu_threads": 2,
+            "seed": 42
+          },
+          "model_config": {
+            "vocab_size": 512,
+            "context_length": 128,
+            "embedding_dim": 128,
+            "num_layers": 4,
+            "num_heads": 4,
+            "mlp_expansion": 4,
+            "batch_size": 8,
+            "dropout": 0.0,
+            "device": "cpu",
+            "precision": "float32"
+          },
+          "environment": {
+            "python": "3.12.14",
+            "pytorch": "2.15.0+cpu",
+            "platform": "Linux",
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "logical_cpus": 9,
+            "cpu_threads": 2,
+            "cuda_build": null,
+            "mkl_available": true,
+            "scope": "current execution process; not a user-machine claim"
+          },
+          "parameter_count": 875264,
+          "batch_size": 8,
+          "sequence_length": 128,
+          "initialization": {
+            "seconds": [
+              0.007844202000342193,
+              0.008540494999579096,
+              0.008304269000291242
+            ],
+            "mean_seconds": 0.008229655333404176,
+            "median_seconds": 0.008304269000291242
+          },
+          "forward": {
+            "seconds": [
+              0.019455701999504527,
+              0.019875369000146748,
+              0.019331478999447427
+            ],
+            "mean_seconds": 0.0195541833330329,
+            "median_seconds": 0.019455701999504527
+          },
+          "training_step": {
+            "seconds": [
+              0.06643648799945368,
+              0.06580337800005509,
+              0.06953369100028794
+            ],
+            "mean_seconds": 0.06725785233326557,
+            "median_seconds": 0.06643648799945368
+          },
+          "autoregressive_generation": {
+            "seconds": [
+              0.018382073000793753,
+              0.01676261299962789,
+              0.015881917999649886
+            ],
+            "mean_seconds": 0.017008868000023842,
+            "median_seconds": 0.01676261299962789
+          },
+          "training_tokens_per_second": 15224.988079102432,
+          "inference_tokens_per_second": 940.6857646245224,
+          "peak_process_rss_kib": 401008,
+          "checkpoint_size_bytes": 10603033,
+          "estimated_fp32_weight_bytes": 3501056,
+          "method": {
+            "timed_setup": "excluded except initialization measurement",
+            "training": "independent in-memory copy; checkpoint file unchanged",
+            "generation": "model-only greedy fixed token count; no tokenizer or EOD stop",
+            "memory": "whole-process RSS high-water mark including setup and torch"
+          }
+        }
+      },
+      "budget_pilots": {
+        "micro": {
+          "format_version": 1,
+          "configuration": {
+            "warmup": 1,
+            "iterations": 2,
+            "batch_size": null,
+            "sequence_length": null,
+            "generation_tokens": 4,
+            "cpu_threads": 2,
+            "seed": 42
+          },
+          "model_config": {
+            "vocab_size": 512,
+            "context_length": 64,
+            "embedding_dim": 64,
+            "num_layers": 2,
+            "num_heads": 4,
+            "mlp_expansion": 4,
+            "batch_size": 16,
+            "dropout": 0.0,
+            "device": "cpu",
+            "precision": "float32"
+          },
+          "environment": {
+            "python": "3.12.14",
+            "pytorch": "2.15.0+cpu",
+            "platform": "Linux",
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "logical_cpus": 9,
+            "cpu_threads": 2,
+            "cuda_build": null,
+            "mkl_available": true,
+            "scope": "current execution process; not a user-machine claim"
+          },
+          "parameter_count": 136960,
+          "batch_size": 16,
+          "sequence_length": 64,
+          "initialization": {
+            "seconds": [
+              0.001925661000313994,
+              0.0018344569998589577
+            ],
+            "mean_seconds": 0.0018800590000864759,
+            "median_seconds": 0.0018800590000864759
+          },
+          "forward": {
+            "seconds": [
+              0.004020639999907871,
+              0.003945079999539303
+            ],
+            "mean_seconds": 0.003982859999723587,
+            "median_seconds": 0.003982859999723587
+          },
+          "training_step": {
+            "seconds": [
+              0.021022864999395097,
+              0.046098117999463284
+            ],
+            "mean_seconds": 0.03356049149942919,
+            "median_seconds": 0.03356049149942919
+          },
+          "autoregressive_generation": {
+            "seconds": [
+              0.0017530380000607693,
+              0.0018171819992858218
+            ],
+            "mean_seconds": 0.0017851099996732955,
+            "median_seconds": 0.0017851099996732955
+          },
+          "training_tokens_per_second": 30512.068037424797,
+          "inference_tokens_per_second": 2240.7582730095432,
+          "peak_process_rss_kib": 341472,
+          "checkpoint_size_bytes": null,
+          "estimated_fp32_weight_bytes": 547840,
+          "method": {
+            "timed_setup": "excluded except initialization measurement",
+            "training": "independent in-memory copy; checkpoint file unchanged",
+            "generation": "model-only greedy fixed token count; no tokenizer or EOD stop",
+            "memory": "whole-process RSS high-water mark including setup and torch"
+          }
+        },
+        "tiny": {
+          "format_version": 1,
+          "configuration": {
+            "warmup": 1,
+            "iterations": 2,
+            "batch_size": null,
+            "sequence_length": null,
+            "generation_tokens": 4,
+            "cpu_threads": 2,
+            "seed": 42
+          },
+          "model_config": {
+            "vocab_size": 512,
+            "context_length": 128,
+            "embedding_dim": 128,
+            "num_layers": 4,
+            "num_heads": 4,
+            "mlp_expansion": 4,
+            "batch_size": 8,
+            "dropout": 0.0,
+            "device": "cpu",
+            "precision": "float32"
+          },
+          "environment": {
+            "python": "3.12.14",
+            "pytorch": "2.15.0+cpu",
+            "platform": "Linux",
+            "architecture": "x86_64",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "logical_cpus": 9,
+            "cpu_threads": 2,
+            "cuda_build": null,
+            "mkl_available": true,
+            "scope": "current execution process; not a user-machine claim"
+          },
+          "parameter_count": 875264,
+          "batch_size": 8,
+          "sequence_length": 128,
+          "initialization": {
+            "seconds": [
+              0.009136772000601923,
+              0.27260799200030306
+            ],
+            "mean_seconds": 0.1408723820004525,
+            "median_seconds": 0.1408723820004525
+          },
+          "forward": {
+            "seconds": [
+              0.023874808000073244,
+              0.039776055000402266
+            ],
+            "mean_seconds": 0.031825431500237755,
+            "median_seconds": 0.031825431500237755
+          },
+          "training_step": {
+            "seconds": [
+              0.10781134299941186,
+              0.10359674800020002
+            ],
+            "mean_seconds": 0.10570404549980594,
+            "median_seconds": 0.10570404549980594
+          },
+          "autoregressive_generation": {
+            "seconds": [
+              0.004130252000322798,
+              0.004072477999216062
+            ],
+            "mean_seconds": 0.00410136499976943,
+            "median_seconds": 0.00410136499976943
+          },
+          "training_tokens_per_second": 9687.424877242564,
+          "inference_tokens_per_second": 975.2850575905513,
+          "peak_process_rss_kib": 386004,
+          "checkpoint_size_bytes": null,
+          "estimated_fp32_weight_bytes": 3501056,
+          "method": {
+            "timed_setup": "excluded except initialization measurement",
+            "training": "independent in-memory copy; checkpoint file unchanged",
+            "generation": "model-only greedy fixed token count; no tokenizer or EOD stop",
+            "memory": "whole-process RSS high-water mark including setup and torch"
+          }
+        }
+      },
+      "status": "bounded CPU measurements complete"
+    }
+  ],
+  "final_test": {
+    "micro": {
+      "format_version": 1,
+      "configuration": {
+        "split": "test",
+        "max_windows": 0,
+        "cpu_threads": 2,
+        "seed": 42,
+        "smoothing": 1.0
+      },
+      "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+      "source_sha256": [
+        "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+      ],
+      "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+      "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+      "vocab_size": 512,
+      "model_config": {
+        "vocab_size": 512,
+        "context_length": 64,
+        "embedding_dim": 64,
+        "num_layers": 2,
+        "num_heads": 4,
+        "mlp_expansion": 4,
+        "batch_size": 16,
+        "dropout": 0.0,
+        "device": "cpu",
+        "precision": "float32"
+      },
+      "parameter_count": 136960,
+      "checkpoint_step": 120,
+      "transformer": {
+        "loss": 4.24270395452326,
+        "perplexity": 69.59578147577848,
+        "evaluated_tokens": 275,
+        "evaluated_windows": 5
+      },
+      "bigram": {
+        "loss": 4.818082622323572,
+        "perplexity": 123.72763060527377,
+        "evaluated_tokens": 275,
+        "evaluated_windows": 5
+      }
+    },
+    "tiny": {
+      "format_version": 1,
+      "configuration": {
+        "split": "test",
+        "max_windows": 0,
+        "cpu_threads": 2,
+        "seed": 42,
+        "smoothing": 1.0
+      },
+      "dataset_identity": "8bde161518f570ba191ed4449ba1e179678860ee793fe4711bfce8780ca95627",
+      "source_sha256": [
+        "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8"
+      ],
+      "dataset_sha256": "9854b1845d98eb642121c0ab4fb6d2a2be5561e550df7d8b73e7f292e70b71e8",
+      "tokenizer_checksum": "f98f9d397db9b975174012098d329304ee6a87612e5459b0caa15ae249f0fab4",
+      "vocab_size": 512,
+      "model_config": {
+        "vocab_size": 512,
+        "context_length": 128,
+        "embedding_dim": 128,
+        "num_layers": 4,
+        "num_heads": 4,
+        "mlp_expansion": 4,
+        "batch_size": 8,
+        "dropout": 0.0,
+        "device": "cpu",
+        "precision": "float32"
+      },
+      "parameter_count": 875264,
+      "checkpoint_step": 60,
+      "transformer": {
+        "loss": 3.9899983648820356,
+        "perplexity": 54.05480097727819,
+        "evaluated_tokens": 275,
+        "evaluated_windows": 3
+      },
+      "bigram": {
+        "loss": 4.818082622323572,
+        "perplexity": 123.72763060527377,
+        "evaluated_tokens": 275,
+        "evaluated_windows": 3
+      }
+    }
+  },
+  "generations": {
+    "micro": {
+      "prompt_ids": [
+        265,
+        414,
+        412,
+        417
+      ],
+      "generated_ids": [
+        363,
+        423,
+        381,
+        418,
+        435,
+        363,
+        423,
+        381,
+        418,
+        435,
+        363,
+        423,
+        381,
+        418,
+        435,
+        363
+      ],
+      "text": "The quiet robot inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the forest.\nThe quiet teacher inspects a ",
+      "completion_text": "inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the forest.\nThe quiet teacher inspects a basket beside the forest.\nThe quiet teacher inspects a ",
+      "stopped_on_eod": false
+    },
+    "tiny": {
+      "prompt_ids": [
+        265,
+        414,
+        412,
+        417
+      ],
+      "generated_ids": [
+        363,
+        427,
+        404,
+        418,
+        435,
+        399,
+        288,
+        404,
+        418,
+        435,
+        399,
+        288,
+        404,
+        418,
+        435,
+        337
+      ],
+      "text": "The quiet robot inspects a flower beside the harbor.\nThe quiet teacher observes a book beside the harbor.\nThe quiet teacher observes a book beside the harbor.\nThe quiet teacher describes a ",
+      "completion_text": "inspects a flower beside the harbor.\nThe quiet teacher observes a book beside the harbor.\nThe quiet teacher observes a book beside the harbor.\nThe quiet teacher describes a ",
+      "stopped_on_eod": false
+    }
+  },
+  "phase_7_status": "partial: natural-corpus EXP-003/004 deferred",
+  "external_corpus": "not downloaded; edition-specific license not verified",
+  "small_training": "not performed",
+  "test_selection_policy": "test scored only after budgets and checkpoints frozen"
+}

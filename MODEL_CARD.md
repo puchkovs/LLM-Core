@@ -4,7 +4,7 @@
 
 Development version 0.1.0.dev0, target release v0.1.0. The tokenizer, dataset pipeline,
 decoder-only Transformer, CPU training/checkpointing and generation are implemented.
-A bounded Micro run learned original synthetic text; no general-purpose trained model
+Bounded Micro and Tiny runs learned original synthetic text; no general-purpose trained model
 or v0.1.0 release is claimed. Runtime weights are not committed to the source repository.
 
 ## Intended use
@@ -34,19 +34,21 @@ separately acquired corpus; no external dataset or pretrained weights are bundle
 See docs/dataset.md for source identity and licensing status. Train-only BPE fitting,
 source checksums, document-safe windows and duplicate diagnostics are implemented.
 
-Synthetic Micro validation loss decreased from 6.261737 to 4.182620 (290 targets);
-perplexity from 524.128507 to 65.537358 after 120 updates. The fixed training-batch
-loss decreased from 6.257885 to 4.217948. See docs/smoke-results.json for identities,
-configs and actual CPU measurements. These are in-distribution synthetic checks, not
-a held-out test score or a measure of general language competence. Bigram comparison
-and real-corpus quality evaluation are not performed. Greedy output repeats learned
-sentence patterns and sampled text can have malformed grammar.
+On the original synthetic split, Micro test loss/PPL is 4.242704/69.595781;
+Tiny 3.989998/54.054801; train-only add-alpha=1 bigram 4.818083/123.727631.
+All score the same 275 target IDs. Validation-selected checkpoints use no test
+feedback. Micro trained 120 updates, Tiny 60; contexts and budgets differ, so this
+is not a controlled architecture comparison. Both beat this baseline only on this
+synthetic task. Source revision, hashes, configurations, actual generations and CPU
+measurements are in docs/phase7-results.json and docs/experiments.md. Repetitive
+outputs do not demonstrate general language competence. Earlier smoke results remain
+in docs/smoke-results.json under their original measured revision.
 
 ## Limitations and license
 
 CPU training, atomic safe checkpoints, exact same-environment resume and sampling
-are implemented. Test evaluation, baseline comparison and real-corpus experiments remain
-future work. Small learned-context models have limited capacity; any later training corpus
+are implemented. Test evaluation and baseline comparison are implemented; natural-corpus experiments
+remain incomplete pending source/edition licensing review. Small learned-context models have limited capacity; any later training corpus
 can introduce repetition, bias and offensive content. Dataset split diagnostics are
 exact-match probes rather than exhaustive deduplication.
 
