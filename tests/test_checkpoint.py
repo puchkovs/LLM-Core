@@ -99,6 +99,9 @@ def test_interrupted_resume_equals_uninterrupted_with_dropout_and_schedule(
         lambda p: p["sampler_state"].update(batch_size=99),
         lambda p: p["optimizer_state"]["state"][0].update(exp_avg=torch.zeros(1)),
         lambda p: p["random_state"].update(torch=torch.ones(1)),
+        lambda p: p["optimizer_state"]["param_groups"][0].update(weight_decay=99),
+        lambda p: p["optimizer_state"]["param_groups"][0].update(lr=99),
+        lambda p: p["environment"].update(cpu_threads=99),
     ],
 )
 def test_corrupt_checkpoints_are_rejected_before_model_mutation(training_setup, tmp_path, mutation):

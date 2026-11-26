@@ -10,6 +10,7 @@ from torch import nn
 
 from llm_core.cli import main
 from llm_core.config import TrainingConfig
+from llm_core.data import TokenWindows
 from llm_core.train import (
     LearningRateSchedule,
     build_optimizer,
@@ -154,6 +155,15 @@ def test_validation_restores_mode_on_error(training_setup, monkeypatch):
     with pytest.raises(ValueError, match="test error"):
         validate(trainer.model, trainer.validation)
     assert not trainer.model.training
+
+
+def test_training_rejects_wrong_batch_shape_and_test_selection(training_setup):
+    model, config, prepared = training_setup
+    trainer = create_trainer(model, config)
+    with pytest.raises(ValueError, match="batch shape"):
+        trainer.train_step((torch.ones(1, 8, dtype=torch.long), torch.ones(1, 8, dtype=torch.long)))
+    with pytest.raises(ValueError, match="validation split"):
+        validate(trainer.model, TokenWindows(prepared.splits["test"], 8))
 
 
 def test_bounded_run_metrics_best_latest_and_controlled_stop(training_setup):

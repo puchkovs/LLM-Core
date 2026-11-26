@@ -56,7 +56,7 @@ def _tokenizer_command(args: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="llm-core", description="CPU-first LLMCore tools")
+    parser = argparse.ArgumentParser(prog="llm-core", description="CPU-first LLM Core tools")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     info = commands.add_parser(
@@ -73,6 +73,18 @@ def main(argv: list[str] | None = None) -> int:
         "--stop-after", type=int, help="stop at this global step, preserving horizon"
     )
     train_cmd.add_argument("--resume", help="trusted checkpoint path")
+    gen = commands.add_parser("generate", help="generate text from a trusted trained checkpoint")
+    gen.add_argument("--checkpoint", required=True)
+    gen.add_argument("--tokenizer", help="default: tokenizer.json beside checkpoint")
+    gen.add_argument("--prompt", default="")
+    gen.add_argument("--max-tokens", type=int, default=100)
+    gen.add_argument("--greedy", action="store_true")
+    gen.add_argument("--temperature", type=float, default=1.0)
+    gen.add_argument("--top-k", type=int)
+    gen.add_argument("--top-p", type=float)
+    gen.add_argument("--seed", type=int, default=42)
+    gen.add_argument("--errors", choices=("strict", "replace", "ignore"), default="replace")
+    gen.add_argument("--json", action="store_true", help="include generated IDs and EOD status")
     prepare = commands.add_parser(
         "prepare-data", help="split UTF-8 sources and prepare token memmaps"
     )
@@ -130,6 +142,32 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
+        if args.command == "generate":
+            from llm_core.checkpoint import load_model
+            from llm_core.generate import GenerationConfig, generate
+
+            config = GenerationConfig(
+                max_new_tokens=args.max_tokens,
+                greedy=args.greedy,
+                temperature=args.temperature,
+                top_k=args.top_k,
+                top_p=args.top_p,
+                seed=args.seed,
+                utf8_errors=args.errors,
+            )
+            path = (
+                Path(args.tokenizer)
+                if args.tokenizer
+                else Path(args.checkpoint).parent / "tokenizer.json"
+            )
+            tokenizer = ByteBPETokenizer.load(path)
+            model, _ = load_model(args.checkpoint, tokenizer.checksum, tokenizer.vocab_size)
+            result = generate(model, tokenizer, args.prompt, config)
+            if args.json:
+                print(json.dumps(asdict(result), ensure_ascii=True))
+            else:
+                print(result.text)
+            return 0
         if args.command == "train":
             from llm_core.train import controlled_signals, create_trainer
 

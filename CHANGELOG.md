@@ -2,6 +2,13 @@
 
 ## Unreleased — 0.1.0.dev0
 
+- Added LLM Core distribution/import/CLI identity without changing historical commits.
+- Added validated CPU training, AdamW grouping, schedules, token-weighted validation,
+  JSONL metrics, atomic weights-only checkpoints, RNG/sampler restoration and signals.
+- Added greedy/temperature/top-k/top-p generation, local seeded sampling, context and
+  EOD handling, partial UTF-8 policy and trained-checkpoint CLI.
+- Recorded actual bounded synthetic Micro training and single-batch overfit results.
+
 - Added LLM Core distribution, package and CLI identity while preserving Git history.
 - Added reproducible UTF-8 preparation, train-only BPE, checked source manifests,
   uint16 memmaps, document-safe windows and restorable CPU batch sampling.

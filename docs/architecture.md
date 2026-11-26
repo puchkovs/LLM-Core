@@ -49,9 +49,9 @@ Fixed evaluation windows cover targets once, including short tails. See
 | --- | --- |
 | data.py | implemented: checksummed source, splits, train-only fit, token memmaps, windows, batches |
 | model.py | implemented: embeddings, causal SDPA, Pre-LN blocks, MLP, tied output head; no filesystem |
-| train.py | future: optimizer, controlled random state, validation, metrics |
-| checkpoint.py | future: atomic versioned state, safe restoration and compatibility checks |
-| generate.py | future: autoregression and sampling with explicit model/config |
+| train.py | implemented: optimizer, controlled random state, validation, metrics |
+| checkpoint.py | implemented: atomic versioned state, safe restoration and compatibility checks |
+| generate.py | implemented: autoregression and sampling with explicit model/config |
 | evaluate.py | future: token-weighted cross entropy, perplexity and smoothed bigram |
 | benchmark.py | future: measured CPU throughput, RSS and checkpoint size |
 
@@ -59,3 +59,18 @@ The tokenizer does not import torch or depend on the model. CLI imports
 implemented features only. Model dimensions, weight tying and bias assumptions use
 P = L(12d²+13d) + (V+T+2)d; actual tensor counts pass for all three presets.
 See [model.md](model.md) for initialization, tensor/loss contracts and correctness tests.
+
+## Training and inference contracts
+
+Training consumes an explicit model, prepared data and validated TrainingConfig.
+Checkpoint persistence is separate from optimization; it stores only primitive
+metadata/tensors and always uses safe CPU loading. Dedicated batch RNG and restored
+global RNGs support exact resume within the checked deterministic environment.
+Validation scores fixed target positions with token weighting; test data is excluded
+from checkpoint selection. See training.md for LR, interruptions and state contracts.
+
+Generation consumes a model/tokenizer and GenerationConfig. Its local CPU generator
+does not modify global sampling state. Ranked top-k then nucleus filtering includes
+the threshold-crossing token; model mode and UTF-8 output policies are explicit.
+The generate CLI loads validated trained weights independently of the original corpus.
+See inference.md. Phase 7 evaluation/baseline and model benchmarks remain unimplemented.

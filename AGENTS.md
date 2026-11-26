@@ -27,3 +27,12 @@
 - Phases 3–4 are now implemented: read docs/data-pipeline.md and docs/model.md for
   the exact data/model contracts. A model forward returns (logits, optional loss);
   targets are already shifted. Match model vocabulary to actual prepared BPE size.
+
+- Phases 5–6: use TrainingConfig/GenerationConfig and documented CPU FP32 contracts.
+  Keep total schedule horizon fixed across exact resume; use --stop-after for a
+  bounded continuation. Never select checkpoints using test data.
+- Always load trusted checkpoints with weights_only=True and map_location='cpu';
+  never bypass safe loading. Preserve tied weights, optimizer grouping, all RNGs
+  and sampler state. Generation uses a dedicated RNG and restores model mode.
+- Record measured smoke results with configs, source identities and actual revision.
+  Synthetic output is a functionality demonstration, not general language quality.

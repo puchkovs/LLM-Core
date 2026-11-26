@@ -203,6 +203,13 @@ class Trainer:
             raise ValueError("maximum training step budget reached")
         self.model.train()
         x, y = self.sampler.next_batch() if batch is None else batch
+        if (
+            not isinstance(x, torch.Tensor)
+            or not isinstance(y, torch.Tensor)
+            or tuple(x.shape) != (self.config.batch_size, self.model.config.context_length)
+            or x.shape != y.shape
+        ):
+            raise ValueError("training batch shape must match configured batch_size/context_length")
         lr = self.optimizer.param_groups[0]["lr"]
         _, loss = self.model(x, y)
         if not torch.isfinite(loss):
@@ -283,11 +290,21 @@ class Trainer:
         validate_model_state(candidate, state["model_state"])
         candidate.load_state_dict(state["model_state"])
         optimizer = build_optimizer(candidate, self.config)
+        expected_groups = optimizer.state_dict()["param_groups"]
         try:
             optimizer.load_state_dict(state["optimizer_state"])
+            loaded_groups = optimizer.state_dict()["param_groups"]
+            for loaded, expected in zip(loaded_groups, expected_groups, strict=True):
+                if {k: v for k, v in loaded.items() if k != "lr"} != {
+                    k: v for k, v in expected.items() if k != "lr"
+                }:
+                    raise ValueError("AdamW groups/hyperparameters disagree with configuration")
+            saved_lrs = [g["lr"] for g in optimizer.param_groups]
             _validate_optimizer(optimizer, state["step"])
             scheduler = LearningRateSchedule(optimizer, self.config)
             scheduler.load_state_dict(state["scheduler_state"])
+            if saved_lrs != [g["lr"] for g in optimizer.param_groups]:
+                raise ValueError("optimizer learning rate disagrees with scheduler state")
             if scheduler.completed_steps != state["step"]:
                 raise ValueError("scheduler and global step disagree")
             sampler = BatchSampler(self.sampler.windows, self.config.batch_size, self.config.seed)

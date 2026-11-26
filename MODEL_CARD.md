@@ -1,10 +1,11 @@
-# LLM Core model card — untrained architecture
+# LLM Core model card — synthetic smoke model
 
 ## Status
 
-Development version 0.1.0.dev0, target release v0.1.0. The tokenizer, dataset pipeline
-and decoder-only Transformer are implemented. No trained checkpoint is distributed.
-Random initialization and a successful backward pass do not demonstrate learning.
+Development version 0.1.0.dev0, target release v0.1.0. The tokenizer, dataset pipeline,
+decoder-only Transformer, CPU training/checkpointing and generation are implemented.
+A bounded Micro run learned original synthetic text; no general-purpose trained model
+or v0.1.0 release is claimed. Runtime weights are not committed to the source repository.
 
 ## Intended use
 
@@ -33,14 +34,19 @@ separately acquired corpus; no external dataset or pretrained weights are bundle
 See docs/dataset.md for source identity and licensing status. Train-only BPE fitting,
 source checksums, document-safe windows and duplicate diagnostics are implemented.
 
-Validation/test quality, perplexity, bigram comparison, trained-text generation,
-training throughput and model RSS are not yet measured. No quality metrics are claimed.
-Tests demonstrate mathematical/software correctness within the checked cases.
+Synthetic Micro validation loss decreased from 6.261737 to 4.182620 (290 targets);
+perplexity from 524.128507 to 65.537358 after 120 updates. The fixed training-batch
+loss decreased from 6.257885 to 4.217948. See docs/smoke-results.json for identities,
+configs and actual CPU measurements. These are in-distribution synthetic checks, not
+a held-out test score or a measure of general language competence. Bigram comparison
+and real-corpus quality evaluation are not performed. Greedy output repeats learned
+sentence patterns and sampled text can have malformed grammar.
 
 ## Limitations and license
 
-Training, full checkpoints/resume, generation and evaluation engines remain future
-work. Small learned-context models have limited capacity; any later training corpus
+CPU training, atomic safe checkpoints, exact same-environment resume and sampling
+are implemented. Test evaluation, baseline comparison and real-corpus experiments remain
+future work. Small learned-context models have limited capacity; any later training corpus
 can introduce repetition, bias and offensive content. Dataset split diagnostics are
 exact-match probes rather than exhaustive deduplication.
 

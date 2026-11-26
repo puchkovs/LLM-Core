@@ -45,8 +45,8 @@ They are **already shifted by the data pipeline**; the model does not shift agai
 There is no padding/ignore-index target convention in this version.
 
 Logits have shape `(batch, sequence, vocabulary)`. Loss is mean cross-entropy over
-all supplied targets. Without targets, return `(logits, None)`. No generation loop
-or optimizer is implemented. Before use, validate prepared dataset/model compatibility.
+all supplied targets. Without targets, return `(logits, None)`. Training and generation
+are implemented in separate modules. Before use, validate data/model compatibility.
 Evaluation callers must use `eval()` and inference_mode; this module does not change
 its own training/evaluation state on forward.
 

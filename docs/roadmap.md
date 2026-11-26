@@ -1,54 +1,56 @@
 # LLM Core roadmap
 
-Current authorization: rebranding and phases 3–4. Do not begin Phase 5.
+Current scope: phases 5–6, completed. Do not start Phase 7 without a new instruction.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 0 | environment, specification, budgets | remote audit verified; local Ubuntu unverified |
-| 1 | CPU packaging, configs, CLI, CI | local foundation verified; hosted publication blocked |
-| 2 | independent byte-level BPE | restored, 119 tests pass before rebranding |
-| 3 | reproducible data preparation and batching | complete; tested raw text to restorable CPU batches |
-| 4 | decoder-only Transformer | complete; all preset counts and attention mathematics verified |
-| 5 | optimization, training, checkpoint/resume | not started; outside current scope |
-| 6 | autoregressive generation | not started |
-| 7 | baseline, evaluation, experiments, benchmarks | not started |
-| 8 | complete quality gates | pending remaining implementation |
-| 9 | documentation, model card, release | unreleased |
+| 0 | specification and environment constraints | verified for remote development environment |
+| 1 | CPU packaging, configuration, CLI and CI workflow | complete locally; hosted publication unverified |
+| 2 | independent byte BPE | complete |
+| 3 | source identities, train-only BPE, memmaps, windows and batches | complete |
+| 4 | decoder-only Transformer and mathematical checks | complete |
+| 5 | CPU training, scheduling, validation, checkpoints and resume | complete; bounded synthetic measurements recorded |
+| 6 | autoregression and greedy/temperature/top-k/top-p | complete; trained-checkpoint generation verified |
+| 7 | test evaluation, bigram baseline, broader experiments/benchmarks | not started |
+| 8 | final quality gates | pending Phase 7 |
+| 9 | final documentation and v0.1.0 release | unreleased |
 
-Git log preserves the three original commits; history has not been rewritten.
-GitHub authentication for creation/push remains unavailable. No hosted CI success
-is claimed. All current test results refer to a remote Linux container, not the
-owner's Ubuntu machine. No external corpus is bundled.
+## Verified state
 
-Passed Phase 3 gates: train-only tokenizer fitting, deterministic splits, validated uint16
-memmaps, document-safe shifted windows, restorable sampler and fixed evaluation
-windows, CLI and corruption/leakage tests. Passed Phase 4 gates: exact preset parameter
-counts, tied weights, causal invariance, attention output/gradient reference tests,
-CPU forward/backward, finite logits/loss and validated model-info.
+281 tests passed; coverage with branch accounting 95.04% overall.
+Model and configuration modules: 100%. Ruff check/format, package build, train/resume
+CLI, generation CLI and exact restored-state checks pass. The module entry point is
+exercised in subprocesses outside in-process coverage. Git history is preserved.
+`git log` is authoritative for the latest commit without self-referential hash fields.
 
-## Latest verified state
+Micro/Tiny/Small retain 136,960 / 875,264 / 5,066,752 unique parameters. Only Micro
+received bounded synthetic training; Small has architecture/forward/backward checks.
+The separate single-batch debug overfit and 120-step Micro measurements, including
+revision and identities, are in smoke-results.json. Exact same-environment resume
+is verified with dropout and warmup/cosine scheduling, including subsequent losses,
+gradients, learning rates, validation results and final tensor equality.
 
-192 tests passed. Coverage with branches enabled: 97% overall, model 100%, data 95%,
-tokenizer 99%, CLI 98%, config 100% (rounded console values). The module entry point
-is exercised in a subprocess outside in-process coverage. Ruff lint/format pass.
-The raw-text-to-model example performs forward/backward without an optimizer step.
+Generation verifies local seeded sampling, stable top-k and threshold-crossing top-p,
+context truncation, empty prompts, EOD and partial UTF-8. Synthetic output is a
+functional demonstration, not evidence of general language competence.
 
-Actual unique parameter counts: Micro 136,960; Tiny 875,264; Small 5,066,752.
-No long-running training, external corpus preparation or Phase 5 implementation
-has been performed. Hosted CI has not run. Local checks used remote Debian/Linux
-and CPU PyTorch; the owner's Ubuntu hardware remains unverified.
+Hosted GitHub creation/push/Actions are unverified; no v0.1.0 release is published.
+No external corpus has been downloaded or trained, no Small training was run, and
+Phase 7 modules are absent. The local Ubuntu machine was not involved in measurements.
 
-Verified implementation history: `d3fc1f2` rebranding, `5e92aff` data pipeline,
-`2db900e` decoded-source integrity, and
-`d32b41eb9b85a5646a359ba9047cba123e329b3c` complete model implementation.
-`git log` is authoritative for the latest hash, without requiring self-referential
-commit IDs in subsequent documentation commits.
+## Next phase (not authorized in the current session)
 
-## Next task: Phase 5 (requires authorization)
+Implement independent smoothed bigram baseline, deterministic token-weighted test
+and validation comparison, held-out quality evaluation, reproducible model training
+and inference benchmarks, and bounded real-corpus experiments after source/edition
+verification. Never choose a checkpoint using test data. Record exact evaluated
+counts and source/tokenizer/config/revision identities. Do not interpret smoke
+metrics as a general quality benchmark. Resolve hosted publication separately.
 
-Implement AdamW parameter grouping without double counting tied weights, controlled
-global/model and sampler RNG state, bounded CPU training, token-weighted validation,
-atomic versioned checkpoints with safe loading and compatibility checks, exact resume,
-then single-batch overfitting before a measured Micro smoke run. Fit no tokenizer on
-validation/test data; select checkpoints on validation only. No Small training is
-authorized automatically. Resolve hosted publication/authentication independently.
+## Continuation contracts
+
+Read AGENTS.md, training.md, inference.md and the technical specification. Resume
+requires fixed total LR horizon and matching algorithmic config/environment; paths
+may move only with matching data identities. Copy the full run to retain historical
+best.pt. Use --stop-after to bound continuation. All runtime datasets/logs/weights
+remain ignored by Git. Public source contains no private operational reports.

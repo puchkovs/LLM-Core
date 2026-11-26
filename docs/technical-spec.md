@@ -204,7 +204,7 @@ llm-core/
 │   └── workflows/
 │       └── ci.yml
 ├── src/
-│   └── llm-core/
+│   └── llm_core/
 │       ├── __init__.py
 │       ├── __main__.py
 │       ├── config.py
@@ -1230,3 +1230,18 @@ Restore existing history, adopt LLM Core identity, implement Phase 5 CPU trainin
 validated checkpoints and exact resume, and Phase 6 autoregressive generation.
 Only bounded synthetic smoke training is authorized. Do not train Small or begin
 Phase 7. Operational delivery reports stay outside the public repository.
+
+## 27. VERIFIED TRAINING AND INFERENCE CONTRACTS
+
+Phases 5–6 implement TrainingConfig, CPU FP32 AdamW, tied-weight-safe parameter
+groups, finite loss/gradient checks, clipping, constant/warmup/cosine LR, fixed
+token-weighted validation and structured metrics. Checkpoint v1 uses atomic writes
+and safe CPU loading; all model/optimizer/scheduler/RNG/sampler states are validated
+and restored. Controlled SIGINT/SIGTERM stops occur at full step boundaries.
+Exact resume fixes the total LR horizon; use --stop-after for partial runs.
+
+GenerationConfig supports greedy or temperature/top-k/top-p with local seeded CPU
+RNG, context truncation, explicit EOD/empty-prompt behavior and UTF-8 error policy.
+Top-p includes the crossing token after top-k normalization. No KV cache is used.
+See training.md and inference.md for the complete implemented contracts.
+Phase 7 remains unimplemented; the MVP acceptance gates are not all satisfied.
