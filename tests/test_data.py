@@ -255,6 +255,20 @@ def test_invalid_input_and_small_dataset_cleanup(tmp_path):
         prepare_data([path], output)
 
 
+def test_source_checksum_validates_decoded_tokens_even_if_manifest_is_resigned(tmp_path, prepared):
+    directory = tmp_path / "prepared"
+    path = directory / "train.bin"
+    tokens = np.fromfile(path, dtype="<u2")
+    tokens[0] = ord("Z")
+    tokens.tofile(path)
+    metadata = json.loads((directory / "metadata.json").read_text())
+    metadata["splits"]["train"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    resign(metadata)
+    (directory / "metadata.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="source SHA-256"):
+        load_prepared(directory)
+
+
 @pytest.mark.parametrize(
     "change",
     [

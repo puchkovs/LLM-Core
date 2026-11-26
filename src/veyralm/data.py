@@ -1,6 +1,7 @@
 """Reproducible UTF-8 preparation, validated token memmaps and resumable batches."""
 
 import bisect
+import codecs
 import hashlib
 import json
 import math
@@ -343,6 +344,7 @@ def _load_validated(directory: Path, meta: dict) -> PreparedDataset:
         raise ValueError("invalid duplicate diagnostics")
     splits = {}
     byte_cursors = [0] * len(sources)
+    source_hashers = [hashlib.sha256() for _ in sources]
     for name in SPLITS:
         info = meta["splits"][name]
         if (
@@ -391,6 +393,21 @@ def _load_validated(directory: Path, meta: dict) -> PreparedDataset:
                 tokens[token_cursor : end - 1] == tokenizer.eod_id
             ):
                 raise ValueError(f"{name} has invalid document EOD boundaries")
+            decoder = codecs.getincrementaldecoder("utf-8")("strict")
+            decoded_bytes, decoded_characters = 0, 0
+            for offset in range(token_cursor, end - 1, 16384):
+                chunk = tokenizer.decode_bytes(
+                    tokens[offset : min(offset + 16384, end - 1)].tolist(), skip_special=False
+                )
+                source_hashers[source].update(chunk)
+                decoded_bytes += len(chunk)
+                decoded_characters += len(decoder.decode(chunk))
+            decoded_characters += len(decoder.decode(b"", final=True))
+            if (
+                decoded_bytes != span["byte_end"] - span["byte_start"]
+                or decoded_characters != b - a
+            ):
+                raise ValueError(f"{name} decoded tokens disagree with source boundaries")
             intervals.append((token_cursor, end))
             token_cursor = end
             byte_cursors[source] = span["byte_end"]
@@ -401,6 +418,8 @@ def _load_validated(directory: Path, meta: dict) -> PreparedDataset:
         splits[name] = split
     if byte_cursors != [source["bytes"] for source in sources]:
         raise ValueError("source byte boundaries are incomplete")
+    if [h.hexdigest() for h in source_hashers] != [s["sha256"] for s in sources]:
+        raise ValueError("decoded token content disagrees with source SHA-256")
     return PreparedDataset(meta, tokenizer, splits)
 
 

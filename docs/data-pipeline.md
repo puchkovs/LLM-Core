@@ -44,9 +44,11 @@ the deterministic split plan, tokenizer identity, token-file sizes/hashes/ranges
 contiguous document spans and EOD boundaries. File names/dtypes are fixed by the
 format. It returns read-only NumPy memmaps; batch conversion copies only the selected
 window to int64 CPU tensors. Hash validation streams files; token scans are linear.
-Original source files need not be present at load time, so their recorded hashes
-are provenance, not a fresh revalidation of unavailable raw inputs. Checksums detect
-corruption and do not authenticate a producer.
+Original source files need not be present at load time: the loader incrementally
+decodes stored token spans, validates UTF-8 character/byte boundaries and reconstructs
+the original source hashes. This validates the stored source identity against token
+content without reopening raw inputs. Checksums detect corruption and do not
+authenticate a producer.
 
 ## Windows and state
 
