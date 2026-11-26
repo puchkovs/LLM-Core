@@ -44,7 +44,7 @@ def main() -> None:
         **dataset_provenance(prepared),
         "random_seed": 42,
         "corpus_kind": "original synthetic text",
-        "natural_corpus_status": "pending license/source verification",
+        "natural_corpus_status": "separate protocol; see docs/experiments.md",
     }
     root = Path(__file__).resolve().parents[1]
     micro = ModelConfig.load(root / "configs/micro.json")
