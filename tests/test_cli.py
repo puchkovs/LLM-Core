@@ -25,7 +25,7 @@ def test_module_entry_point():
     result = subprocess.run(
         [sys.executable, "-m", "llm_core", "--version"], capture_output=True, text=True, check=True
     )
-    assert result.stdout.strip() == "0.1.0.dev0"
+    assert result.stdout.strip() == "0.1.0"
 
 
 def test_tokenizer_cli_round_trip_preserves_crlf_nul_and_unicode(tmp_path, capsys):

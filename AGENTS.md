@@ -15,8 +15,9 @@
 - Read docs/roadmap.md and docs/architecture.md before continuing. Update state after
   verified phases; report blockers honestly. GitHub publication and CI success require
   remote verification, not a local workflow file.
-- Current authorization: phases 7–8, bounded CPU experiments and quality assurance.
-  Do not publish/push, start Phase 9, train Small or run unrestricted training.
+- Current authorization: finish Phase 7 natural-text experiments, repeat Phase 8
+  and prepare Phase 9/v0.1.0 release candidate. No publication, authentication, final
+  release tag, Small training or unrestricted runs. Remote CI remains mandatory.
 - Preserve Git history; never rewrite old commits for branding changes.
 - Keep private operational reports and machine details outside the public repository.
 - Data artifacts must validate checksums, split/document boundaries and vocabulary.
@@ -47,4 +48,4 @@
   full process and can retain an inherited floor. Do not call FP32 byte estimates
   measured memory. Record unmeasured experiment fields as null.
 - Phase 8 includes public CLI and separately installed-wheel pipelines. Hosted CI
-  remains unverified, and Phase 9/publication are not authorized in this session.
+  remains unverified; Phase 9 preparation is authorized, publication is not.
